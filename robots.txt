@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dokuzai.github.io/equipo-tareas/sitemap.xml
