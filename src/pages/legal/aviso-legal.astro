@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { SITE } from '../../lib/site';
+---
+<Legal title="Aviso legal" lead="Información general sobre el titular de este sitio web.">
+  <h2>1. Titular del sitio web</h2>
+  <div class="kv">
+    <strong>Denominación</strong><span>{SITE.company}</span>
+    <strong>Forma jurídica</strong><span>FZCO (sociedad de zona libre), IFZA, Dubái, Emiratos Árabes Unidos [PENDIENTE: confirmar]</span>
+    <strong>Domicilio social</strong><span>[PENDIENTE: dirección completa]</span>
+    <strong>Nº de licencia / registro</strong><span>[PENDIENTE: número]</span>
+    <strong>Correo electrónico</strong><span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+  </div>
+  <h2>2. Objeto</h2>
+  <p>Este sitio web presenta, con fines informativos y comerciales, el producto en desarrollo «{SITE.name}» (nombre provisional). El producto no está disponible públicamente a la fecha de este documento.</p>
+  <h2>3. Propiedad intelectual</h2>
+  <p>Los textos, imágenes, maquetas y vídeos de este sitio son titularidad de {SITE.company} o se usan con autorización, salvo indicación en contrario. Queda prohibida su reproducción sin permiso. Los nombres de terceros (CRM, plataformas de mensajería) pertenecen a sus propietarios y se citan solo a título informativo.</p>
+  <h2>4. Datos de demostración</h2>
+  <p>Las capturas, vídeos y nombres de personas, clientes e inmuebles son ficticios y se muestran como ejemplo. No representan clientes, resultados ni cifras reales.</p>
+  <h2>5. Responsabilidad</h2>
+  <p>El contenido tiene carácter orientativo. Los precios y funciones descritos pueden cambiar sin previo aviso. [PENDIENTE: revisar cláusulas de exención de responsabilidad.]</p>
+  <h2>6. Legislación y jurisdicción</h2>
+  <p>[PENDIENTE: determinar con asesoría jurídica la legislación aplicable y los tribunales competentes, y si procede incluir información exigida por la normativa española de servicios de la sociedad de la información (LSSI) y de consumidores.]</p>
+</Legal>

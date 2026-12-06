@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import { mailto } from '../lib/site';
+const rows = [
+  ['Canales', 'Telegram (bot + Mini App)', 'dev', 'En desarrollo', 'Primer canal del producto. Aún no hay bot público.'],
+  ['Canales', 'WhatsApp', 'soon', 'Próximamente', 'Previsto como canal a elegir en una fase posterior. Tiene tarifas por mensaje de WhatsApp (por eso es un complemento por puesto). Sin fecha comprometida.'],
+  ['Canales', 'SMS / WhatsApp hacia el cliente final', 'soon', 'Próximamente', 'Confirmaciones y recordatorios al cliente por su canal habitual. Sin fecha comprometida.'],
+  ['Calendario', 'Feed de calendario personal (ICS)', 'dev', 'En desarrollo', 'Una suscripción por usuario; el refresco en Google u Outlook puede tardar horas.'],
+  ['Calendario', 'Google Calendar', 'soon', 'Próximamente', 'Sincronización directa prevista tras la primera versión.'],
+  ['Calendario', 'Outlook / Microsoft 365', 'soon', 'Próximamente', 'Previsto en una fase posterior.'],
+  ['Datos', 'Importación CSV de inmuebles y clientes', 'dev', 'En desarrollo', 'Vía de partida con cualquier CRM que permita exportar.'],
+  ['CRM', 'EasyBroker', 'dev', 'En estudio', 'Publica una API para desarrolladores. Conector previsto, sin acuerdo con la empresa.'],
+  ['CRM', 'Wasi', 'dev', 'En estudio', 'Publica una API (requiere un plan concreto del cliente). Conector previsto, sin acuerdo con la empresa.'],
+  ['CRM', 'Tokko Broker', 'soon', 'Más adelante', 'API parcial. Posible conector de solo lectura; por verificar.'],
+  ['CRM', 'Inmovilla', 'req', 'Bajo solicitud', 'No hemos verificado una API pública para datos del CRM. Importación CSV mientras tanto.'],
+  ['CRM', 'Artekasa', 'req', 'Bajo solicitud', 'No publica API. Importación CSV desde su exportación; una integración directa requeriría hablar con su fabricante.'],
+  ['CRM', 'Otro CRM', 'req', 'Bajo solicitud', 'Cuéntanos cuál usas; si tiene API o exportación, lo estudiamos.'],
+];
+const label: Record<string, string> = { dev: 'dev', soon: 'soon', req: 'req' };
+---
+<Base>
+  <PageHead kicker="Integraciones" title="Se coloca al lado de lo que ya usas" lead="Equipo Tareas no sustituye a tu CRM. Aquí está el estado real de cada integración: lo que está en desarrollo, lo que llegará después y lo que haríamos bajo solicitud." />
+  <section class="sec">
+    <div class="wrap">
+      <p class="notice"><strong>Transparencia:</strong> hoy no hay ninguna integración en producción, porque el producto está en desarrollo. Los nombres de CRM y de servicios son de sus respectivos propietarios, se citan solo para indicar compatibilidad prevista y no implican acuerdo ni relación comercial con ellos.</p>
+      <div class="tbl-wrap" style="margin-top:24px">
+        <table>
+          <thead><tr><th>Tipo</th><th>Integración</th><th>Estado</th><th>Detalle</th></tr></thead>
+          <tbody>
+            {rows.map(([tipo, n, k, s, d]) => (
+              <tr><td>{tipo}</td><td><strong>{n}</strong></td><td><span class={`pill ${label[k]}`}>{s}</span></td><td class="muted">{d}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g2" style="margin-top:32px">
+        <div class="card"><h3>¿Cómo se conectan las tareas con tu CRM?</h3><p class="muted">Cada tarea puede llevar la referencia del inmueble o del cliente (por ejemplo, un código del CRM). Al principio, esa referencia sale de una importación CSV; con un conector, se leería directamente del CRM.</p></div>
+        <div class="card"><h3>¿Tu CRM no está en la lista?</h3><p class="muted">Escríbenos qué CRM usáis y qué datos necesitáis ver en cada tarea. <a href={mailto('Integración con mi CRM — Equipo Tareas', 'Hola,\n\nUsamos este CRM:\nQué querríamos conectar:\n\nGracias.')}>Pregúntanos por tu CRM</a>.</p></div>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

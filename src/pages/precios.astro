@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pricing from '../components/Pricing.astro';
+import Cta from '../components/Cta.astro';
+import { FAQ } from '../lib/faq';
+const addons = [
+  ['Puesto Agente', '€4', '$4,50', 'Recibe y cierra tareas. Mínimo 5 puestos.'],
+  ['Puesto Manager', '€15', '$17', 'Dicta tareas y ve los informes.'],
+  ['WhatsApp', '€3', '$3,50', 'Por puesto y mes, cuando esté disponible. Cubre aprox. 60 mensajes por puesto; las tarifas de WhatsApp pueden variar.'],
+];
+const compare = [
+  ['Puestos incluidos', '10', '30', '100'],
+  ['Puesto adicional', '—', '—', '€4 / $4,50'],
+  ['Niveles de jerarquía', '2', '3', 'Ilimitados'],
+  ['Bot de Telegram y Mini App', '✓', '✓', '✓'],
+  ['Voz a tarea con confirmación', '✓', '✓', '✓'],
+  ['Recordatorios y seguimiento post-visita', '✓', '✓', '✓'],
+  ['Escalado por jerarquía', '✓', '✓', '✓'],
+  ['Importación CSV', '✓', '✓', '✓'],
+  ['Google Calendar (previsto)', '—', '✓', '✓'],
+  ['Conector CRM (según disponibilidad)', '—', '1', 'A consultar'],
+  ['Informes por nivel y ranking de retrasos', '—', '—', '✓'],
+  ['WhatsApp (complemento, próximamente)', '+€3 / puesto', '+€3 / puesto', '+€3 / puesto'],
+];
+---
+<Base>
+  <PageHead kicker="Precios" title="Precios de lanzamiento orientativos" lead="Planes por equipo o por puesto. Son cifras indicativas para empezar la conversación; pueden cambiar antes del lanzamiento y no constituyen una oferta vinculante." />
+  <section class="sec">
+    <div class="wrap">
+      <Pricing />
+      <p class="notice" style="margin-top:24px"><strong>Orientativo:</strong> el producto aún no está a la venta. Si te apuntas a la lista de espera no hay ningún compromiso de compra. Los impuestos (IVA u otros) dependerán del país y se confirmarán al lanzar.</p>
+    </div>
+  </section>
+  <section class="sec soft">
+    <div class="wrap">
+      <div class="sec-head"><h2>Complementos y alternativa por puesto</h2><p class="lead">Si prefieres pagar solo por las personas que usan el servicio.</p></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Concepto</th><th>EUR / mes</th><th>USD / mes</th><th>Detalle</th></tr></thead>
+          <tbody>{addons.map(([n, e, d, t]) => <tr><td><strong>{n}</strong></td><td>{e}</td><td>{d}</td><td class="muted">{t}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin-top:12px">Para más de 300 puestos: presupuesto a medida (desde unos €1.200 / $1.350 al mes, orientativo). La conexión con un CRM concreto puede presupuestarse aparte.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Comparativa de planes</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Característica</th><th class="c">Oficina</th><th class="c">Agencia</th><th class="c">Red</th></tr></thead>
+          <tbody>{compare.map(([f, a, b, c]) => <tr><td>{f}</td><td class="c">{a}</td><td class="c">{b}</td><td class="c">{c}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin-top:12px">La asignación de funciones por plan es una propuesta inicial y puede cambiar. Las funciones «previstas» llegarán en fases posteriores a la primera versión.</p>
+    </div>
+  </section>
+  <section class="sec soft">
+    <div class="wrap narrow">
+      <div class="sec-head"><h2>Preguntas sobre precios</h2></div>
+      {FAQ.filter((f) => /cuesta|WhatsApp|piloto/.test(f.q)).map((f) => <details class="faq"><summary>{f.q}</summary><div class="ans"><p>{f.a}</p></div></details>)}
+    </div>
+  </section>
+  <Cta />
+</Base>

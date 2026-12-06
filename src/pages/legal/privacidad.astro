@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { SITE } from '../../lib/site';
+---
+<Legal title="Política de privacidad" lead="Cómo tratamos los datos personales que nos facilitas a través de este sitio.">
+  <p><em>Última actualización: [PENDIENTE: fecha].</em></p>
+  <h2>1. Responsable del tratamiento</h2>
+  <p>{SITE.company}, [PENDIENTE: domicilio y número de registro]. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. [PENDIENTE: indicar si hay representante en la UE y/o delegado de protección de datos.]</p>
+  <h2>2. Qué datos tratamos y para qué</h2>
+  <ul>
+    <li><strong>Solicitudes de demo y lista de espera:</strong> nombre, correo, empresa, país y la información que incluyas en el mensaje. Finalidad: responder a tu solicitud y, si lo pides, avisarte cuando haya una versión disponible.</li>
+    <li><strong>Navegación:</strong> este sitio no incorpora, a fecha de este borrador, herramientas de analítica ni publicidad. El servidor que aloja la web (GitHub Pages) puede registrar datos técnicos como la dirección IP; consulta su política. [PENDIENTE: confirmar si se añaden herramientas de analítica.]</li>
+  </ul>
+  <h2>3. Base jurídica</h2>
+  <p>Tu consentimiento o medidas precontractuales a petición tuya (responder a tu solicitud) y, en su caso, nuestro interés legítimo en gestionar contactos comerciales. [PENDIENTE: revisar.]</p>
+  <h2>4. Conservación</h2>
+  <p>Conservaremos tus datos mientras mantengas el contacto o hasta que solicites su supresión. [PENDIENTE: definir plazos.]</p>
+  <h2>5. Destinatarios y transferencias internacionales</h2>
+  <p>Los correos se tramitan mediante un proveedor de correo electrónico [PENDIENTE: indicar]. {SITE.company} está establecida fuera de la Unión Europea, por lo que el tratamiento puede implicar transferencias internacionales de datos. [PENDIENTE: definir garantías aplicables.]</p>
+  <h2>6. Tus derechos</h2>
+  <p>Puedes solicitar el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad de tus datos escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. También puedes reclamar ante la autoridad de protección de datos de tu país (en España, la AEPD). [PENDIENTE: revisar.]</p>
+  <h2>7. El futuro producto</h2>
+  <p>Cuando el servicio «{SITE.name}» esté disponible, el tratamiento de datos de las redes cliente y de sus clientes finales se regulará en una política específica y en un contrato de encargo de tratamiento. Esta política no cubre ese servicio.</p>
+</Legal>

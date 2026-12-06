@@ -1,0 +1,21 @@
+---
+import Legal from '../../components/Legal.astro';
+import { u, SITE } from '../../lib/site';
+---
+<Legal title="Términos y condiciones" lead="Condiciones de uso de este sitio web y marco previsto del servicio.">
+  <p><em>Última actualización: [PENDIENTE: fecha].</em></p>
+  <h2>1. Aceptación</h2>
+  <p>Al usar este sitio aceptas estos términos. Si no estás de acuerdo, no lo utilices.</p>
+  <h2>2. Uso del sitio</h2>
+  <p>El sitio ofrece información sobre «{SITE.name}» (nombre provisional), un producto en desarrollo de {SITE.company}. No es una oferta contractual ni una promesa de disponibilidad, funciones, plazos o precios.</p>
+  <h2>3. Lista de espera y demos</h2>
+  <p>Apuntarte a la lista de espera o solicitar una demo no crea ninguna obligación de compra ni de prestación del servicio por nuestra parte.</p>
+  <h2>4. Precios</h2>
+  <p>Los precios mostrados son orientativos de lanzamiento, pueden cambiar y no incluyen impuestos aplicables. [PENDIENTE: revisar.]</p>
+  <h2>5. Condiciones del servicio (futuras)</h2>
+  <p>Cuando el servicio esté disponible, se regirá por unos términos de servicio específicos, que incluirán, como mínimo: descripción del servicio y niveles de soporte, facturación y cancelación, uso aceptable, propiedad de los datos, subencargados, limitación de responsabilidad, legislación aplicable y resolución de conflictos. [PENDIENTE: redactar con asesoría jurídica.]</p>
+  <h2>6. Propiedad intelectual</h2>
+  <p>Ver el <a href={u('/legal/aviso-legal/')}>aviso legal</a>.</p>
+  <h2>7. Contacto</h2>
+  <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+</Legal>

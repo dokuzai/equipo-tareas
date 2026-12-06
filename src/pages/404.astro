@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/site';
+---
+<Base title="Página no encontrada" description="La página que buscas no existe." noindex>
+  <div class="wrap error-page">
+    <div>
+      <div class="big404">404</div>
+      <h1 style="font-size:2rem">Esta página no existe</h1>
+      <p class="lead">Puede que el enlace esté roto o que la página se haya movido.</p>
+      <div class="btn-row center-row">
+        <a class="btn btn-primary" href={u('/')}>Volver al inicio</a>
+        <a class="btn btn-ghost" href={u('/producto/')}>Ver el producto</a>
+      </div>
+    </div>
+  </div>
+</Base>

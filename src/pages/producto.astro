@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Phone from '../components/Phone.astro';
+import Cta from '../components/Cta.astro';
+import { u } from '../lib/site';
+---
+<Base>
+  <PageHead kicker="Producto" title="Cada función, pensada para delegar y no perder el hilo" lead="Equipo Tareas es un bot de Telegram con una Mini App para equipos inmobiliarios con jerarquía. Estas son las funciones que estamos diseñando, con maquetas de demostración." />
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="notice"><strong>Estado:</strong> el producto está en desarrollo. Las pantallas son maquetas con datos inventados. Las funciones marcadas «fase posterior» no estarán en la primera versión.</p>
+
+      <div class="split" id="voz">
+        <div>
+          <p class="kicker">Voz a tarea</p>
+          <h2>Habla como siempre. El bot hace el resto.</h2>
+          <p>El manager graba una nota de voz en Telegram, o escribe, sin formularios ni apps nuevas. El sistema transcribe el audio y extrae lo que importa: qué hay que hacer, quién, para qué cliente o inmueble y cuándo.</p>
+          <ul class="checks">
+            <li>Audio o texto, en español de España o de América Latina.</li>
+            <li>Extracción de tarea, persona, cliente, inmueble, fecha y hora, y tarea de seguimiento.</li>
+            <li><strong>Confirmación obligatoria</strong>: una tarjeta con Confirmar, Editar y Cancelar. Si la IA entendió algo mal, se corrige antes de avisar a nadie.</li>
+            <li>Vocabulario del sector y nombres del equipo como pistas para mejorar la transcripción.</li>
+          </ul>
+        </div>
+        <div class="media"><Phone name="01-chat" width={215} alt="Chat de Telegram con nota de voz y tarjeta de confirmación (datos de demostración)" /><Phone name="01-chat" dark width={215} alt="Misma pantalla en tema oscuro" /></div>
+      </div>
+
+      <div class="split rev" id="asignacion">
+        <div>
+          <p class="kicker">Asignación por nombre</p>
+          <h2>«Carlos, agenda una visita…»</h2>
+          <p>El bot cruza el nombre con el organigrama de tu red. Si hay dos Carlos, pregunta cuál. Cada persona ve sus tareas; cada manager ve y asigna en su rama.</p>
+          <ul class="checks">
+            <li>Organigrama a varios niveles: dirección, managers y agentes.</li>
+            <li>Un manager asigna a su subárbol; el agente ve las suyas y las que crea para sí.</li>
+            <li>Alta con un enlace de invitación que vincula el Telegram de cada persona con su puesto.</li>
+          </ul>
+        </div>
+        <div class="media"><Phone name="05-organizacion" alt="Árbol de la organización con directora, gerentes y agentes (datos de demostración)" /></div>
+      </div>
+
+      <div class="split" id="recordatorios">
+        <div>
+          <p class="kicker">Recordatorios</p>
+          <h2>Agente y cliente, avisados a tiempo</h2>
+          <p>El agente recibe la tarea en Telegram y en la Mini App, la acepta o propone otra hora, y recibe recordatorios antes de la cita. El cliente final recibe la confirmación por su canal habitual, sin instalar Telegram.</p>
+          <ul class="checks">
+            <li>«Mis tareas» en la Mini App: vencidas, hoy y próximas.</li>
+            <li>Horarios de recordatorio configurables por agencia.</li>
+            <li>Canal hacia el cliente: <span class="pill soon">fase posterior</span> WhatsApp o SMS.</li>
+          </ul>
+        </div>
+        <div class="media"><Phone name="02-mis-tareas" alt="Mini App Mis tareas con vencidas, hoy y próximas (datos de demostración)" /></div>
+      </div>
+
+      <div class="split rev" id="seguimiento">
+        <div>
+          <p class="kicker">Seguimiento post-visita</p>
+          <h2>Después de la visita, el cierre del círculo</h2>
+          <p>Cuando termina la cita, el bot pregunta al agente cómo fue. Responde con otro audio y el sistema registra el resultado, crea la siguiente tarea (por ejemplo, el seguimiento de una oferta) y envía un resumen al manager.</p>
+          <ul class="checks">
+            <li>Cada tarea enlaza con el inmueble y el cliente, con comentarios e historial.</li>
+            <li>Resultado, siguiente paso y resumen sin pasar por formularios.</li>
+          </ul>
+        </div>
+        <div class="media"><Phone name="03-detalle-tarea" alt="Detalle de tarea con inmueble, cliente, comentarios e historial (datos de demostración)" /></div>
+      </div>
+
+      <div class="split" id="escalado">
+        <div>
+          <p class="kicker">Escalado por jerarquía</p>
+          <h2>Si algo se atasca, sube solo</h2>
+          <p>Cuando una tarea vence sin cerrarse, el aviso sube un nivel. El manager puede reasignar o recordar desde el propio mensaje.</p>
+          <ul class="checks">
+            <li>Regla de ejemplo, configurable: +2 horas después del vencimiento, aviso al manager; +4 horas, a dirección.</li>
+            <li>Los avisos también aparecen como banner dentro de la Mini App.</li>
+            <li>Reglas propias por nivel: <span class="pill soon">fase posterior</span> editor de reglas avanzado.</li>
+          </ul>
+        </div>
+        <div class="media"><Phone name="06-escalacion" alt="Aviso de escalado por tarea vencida (datos de demostración)" /></div>
+      </div>
+
+      <div class="split rev" id="panel">
+        <div>
+          <p class="kicker">Panel por nivel</p>
+          <h2>Cumplimiento y retrasos, a la vista</h2>
+          <p>La Mini App muestra el porcentaje de cumplimiento, las tareas vencidas por nivel, por equipo y por agente, y un resumen diario o semanal para el manager.</p>
+          <ul class="checks">
+            <li>Vista por hoy, semana o mes.</li>
+            <li>Comparativa por nivel: directores, managers y agentes.</li>
+            <li>Informes por nivel y ranking de retrasos para redes grandes.</li>
+          </ul>
+        </div>
+        <div class="media"><Phone name="04-panel" alt="Panel del equipo con cumplimiento por nivel y agente (datos de demostración)" /></div>
+      </div>
+
+      <div class="split" id="calendario">
+        <div>
+          <p class="kicker">CRM y calendario</p>
+          <h2>Se coloca al lado de lo que ya usas</h2>
+          <p>Equipo Tareas no sustituye a tu CRM. Cada tarea puede llevar el código del inmueble o del cliente, y las citas pueden aparecer en el calendario del agente.</p>
+          <ul class="checks">
+            <li>Calendario: feed personal (ICS) al principio; Google Calendar y Outlook en fases posteriores.</li>
+            <li>CRM: importación CSV al principio; conectores según la API de cada CRM.</li>
+          </ul>
+          <p><a class="more" href={u('/integraciones/')}>Estado de cada integración →</a></p>
+        </div>
+        <div class="media"><Phone name="02-mis-tareas" dark alt="Mis tareas con códigos de inmueble en tema oscuro" /></div>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

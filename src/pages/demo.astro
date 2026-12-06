@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { u, SITE, mailto, DEMO_BODY, TELEGRAM_BOT_URL } from '../lib/site';
+---
+<Base>
+  <PageHead kicker="Demo / Contacto" title="Solicita una demo o apúntate a la lista de espera" lead="Todavía no hay formulario ni cuenta de usuario: nos escribes por correo y te respondemos personalmente." />
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid g2">
+        <div class="card">
+          <h2 style="font-size:1.4rem">Por correo electrónico</h2>
+          <p class="muted">Pulsa el botón y se abrirá tu programa de correo con un mensaje de partida. Cuéntanos el tamaño de tu equipo, los niveles de la jerarquía, el CRM que usáis y el canal preferido.</p>
+          <p><a class="btn btn-primary" href={mailto(undefined, DEMO_BODY)}>Solicitar demo / lista de espera</a></p>
+          <p class="small muted">¿No se abre? Escribe a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.4rem">En Telegram</h2>
+          {/* TODO: set TELEGRAM_BOT_URL (src/lib/site.ts) to the real bot link when it exists. Do not invent a URL. */}
+          <p class="muted">El bot de Telegram aún no está disponible. Cuando exista, el enlace aparecerá aquí.</p>
+          <p>
+            {TELEGRAM_BOT_URL
+              ? <a class="btn btn-primary" href={TELEGRAM_BOT_URL}>Abrir en Telegram</a>
+              : <span class="btn btn-ghost" aria-disabled="true">Abrir en Telegram (próximamente)</span>}
+          </p>
+        </div>
+      </div>
+      <div class="sec-head" style="margin-top:56px"><h2>Qué pasa después</h2></div>
+      <ol class="steps">
+        <li><h3>Nos cuentas tu caso</h3><p>Tamaño del equipo, niveles de jerarquía, CRM y canal preferido.</p></li>
+        <li><h3>Te respondemos</h3><p>Te proponemos una demostración con una estructura parecida a la tuya.</p></li>
+        <li><h3>Si encaja, piloto</h3><p>Valoramos una prueba con una o dos oficinas en cuanto haya una versión disponible.</p></li>
+      </ol>
+      <p class="small muted" style="margin-top:20px">Al escribirnos tratamos tus datos para responderte. Consulta la <a href={u('/legal/privacidad/')}>política de privacidad (borrador)</a>.</p>
+    </div>
+  </section>
+</Base>

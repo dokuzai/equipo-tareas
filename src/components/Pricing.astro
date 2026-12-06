@@ -1,0 +1,38 @@
+---
+import { TIERS } from '../lib/content';
+import { mailto, DEMO_BODY } from '../lib/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<div class="center">
+  <div class="cur" role="group" aria-label="Moneda">
+    <button type="button" data-cur="eur" aria-pressed="true">EUR €</button>
+    <button type="button" data-cur="usd" aria-pressed="false">USD $</button>
+  </div>
+</div>
+<div class="grid g3 price-tiers">
+  {TIERS.map((t) => (
+    <div class={`card price-card ${'hl' in t && t.hl ? 'hl' : ''}`}>
+      {'hl' in t && t.hl && <span class="ribbon">Equilibrio para equipos</span>}
+      <h3>{t.name}</h3>
+      <p class="muted">{t.blurb}</p>
+      <div class="price"><span class="p-eur">€{t.eur}</span><span class="p-usd" hidden>${t.usd}</span> <small>/ mes</small></div>
+      {!compact && (<ul class="checks">{t.items.map((i) => <li>{i}</li>)}</ul>)}
+      <a class="btn btn-ghost" href={mailto(`Interés en el plan ${t.name} — Equipo Tareas`, DEMO_BODY)} style={compact ? 'margin-top:1.2em' : ''}>Lo quiero probar</a>
+    </div>
+  ))}
+</div>
+<p class="small muted center" style="margin-top:1.2em">Precios de lanzamiento <strong>orientativos</strong>, sin compromiso y sujetos a cambios. Impuestos según país, a confirmar.</p>
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.cur button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = b.getAttribute('data-cur');
+        document.querySelectorAll('.cur button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        document.querySelectorAll('.p-eur').forEach(function (e) { e.hidden = c !== 'eur'; });
+        document.querySelectorAll('.p-usd').forEach(function (e) { e.hidden = c !== 'usd'; });
+        document.querySelectorAll('[data-eur]').forEach(function (e) { e.textContent = e.getAttribute(c === 'eur' ? 'data-eur' : 'data-usd'); });
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Cta from '../../components/Cta.astro';
+import { u } from '../../lib/site';
+---
+<Base>
+  <PageHead kicker="Soluciones" title="Para cada tamaño de equipo inmobiliario" lead="La misma idea —un audio y todo el seguimiento— adaptada a una red con muchos niveles, a una agencia con varios managers o a un agente que trabaja solo." />
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid g3">
+        <a class="card" href={u('/soluciones/redes-y-franquicias/')}><div class="ico" aria-hidden="true">🏢</div><h3>Redes y franquicias</h3><p class="muted">Varios niveles, varias oficinas, informes por nivel y escalado por jerarquía.</p><span class="more">Ver más →</span></a>
+        <a class="card" href={u('/soluciones/agencias/')}><div class="ico" aria-hidden="true">🏠</div><h3>Agencias</h3><p class="muted">Un manager y un equipo de agentes: delegar por audio y que ninguna visita se quede sin seguimiento.</p><span class="more">Ver más →</span></a>
+        <a class="card" href={u('/soluciones/agentes-independientes/')}><div class="ico" aria-hidden="true">🧑‍💼</div><h3>Agentes independientes</h3><p class="muted">Tu propia asistente de tareas: dicta, confirma y recibe recordatorios y seguimiento.</p><span class="more">Ver más →</span></a>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

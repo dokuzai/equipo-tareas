@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+---
+<Base>
+  <PageHead kicker="FAQ" title="Preguntas frecuentes" lead="Telegram, WhatsApp, CRM, datos, precios y estado del producto." />
+  <section class="sec"><div class="wrap narrow"><Faq /></div></section>
+  <Cta title="¿Te queda alguna duda?" text="Escríbenos y te respondemos con lo que sabemos hoy, sin promesas que no podamos cumplir." />
+</Base>

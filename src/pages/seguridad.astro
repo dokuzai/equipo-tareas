@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Cta from '../components/Cta.astro';
+import { u } from '../lib/site';
+const rows = [
+  ['Alojamiento de datos en la UE', 'Objetivo de diseño', 'Queremos alojar la base de datos de clientes de la UE en una región europea. Aún no hay despliegue ni contratos finales con proveedores.'],
+  ['Cumplimiento del RGPD', 'Objetivo de diseño', 'Diseñamos pensando en el RGPD: minimización, finalidad y derechos de los interesados. No podemos declarar conformidad hasta completar el desarrollo y la revisión jurídica.'],
+  ['Confirmación humana', 'Principio de producto', 'Nada se envía a terceros sin la confirmación del manager en la primera versión.'],
+  ['Mínimo de datos en los mensajes', 'Objetivo de diseño', 'Los avisos usarán, siempre que sea posible, códigos de inmueble en lugar de nombre y teléfono del cliente; los detalles se abrirían dentro de la Mini App.'],
+  ['Permisos por jerarquía', 'Objetivo de diseño', 'Cada persona vería solo lo que corresponde a su puesto y a su rama del organigrama.'],
+  ['Cifrado en tránsito', 'Objetivo de diseño', 'Comunicación cifrada (HTTPS/TLS) entre la Mini App y los servidores.'],
+  ['Registro de actividad', 'Objetivo de diseño', 'Historial de cambios en tareas para poder auditar quién hizo qué.'],
+  ['Contrato de encargo de tratamiento (DPA)', 'Previsto', 'La red cliente sería la responsable del tratamiento y DOKUZ AI FZCO la encargada; lo formalizaríamos con un contrato.'],
+  ['Certificaciones (ISO 27001, SOC 2…)', 'No disponemos', 'No tenemos ninguna certificación a día de hoy.'],
+];
+---
+<Base>
+  <PageHead kicker="Seguridad y privacidad" title="Lo que queremos cumplir, y lo que todavía no podemos prometer" lead="Los datos de clientes inmobiliarios son sensibles. Esta página recoge principios de diseño, no garantías: el producto está en desarrollo y preferimos ser claros antes que vender confianza que aún no hemos demostrado." />
+  <section class="sec">
+    <div class="wrap">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Tema</th><th>Estado</th><th>Detalle</th></tr></thead>
+          <tbody>{rows.map(([t, s, d]) => <tr><td><strong>{t}</strong></td><td><span class={`pill ${s === 'No disponemos' ? 'req' : 'dev'}`}>{s}</span></td><td class="muted">{d}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="grid g2" style="margin-top:32px">
+        <div class="card"><h3>Lo que debes saber de Telegram y WhatsApp</h3><p class="muted">Los mensajes que viajan por Telegram o WhatsApp pasan por los servidores de esas plataformas, que tienen sus propias políticas. Por eso queremos limitar los datos personales que se escriben en los mensajes y abrir los detalles dentro de la Mini App.</p></div>
+        <div class="card"><h3>Voz e inteligencia artificial</h3><p class="muted">Para transcribir los audios y extraer las tareas usaremos servicios de terceros. Antes del lanzamiento publicaremos qué proveedores se usan, dónde se tratan los datos y qué condiciones aplican. Elegiremos configuraciones con tratamiento en la UE cuando sea posible, y aún lo estamos evaluando.</p></div>
+        <div class="card"><h3>Una empresa fuera de la UE</h3><p class="muted">DOKUZ AI FZCO es una sociedad de los Emiratos Árabes Unidos. Esto tiene implicaciones para las transferencias internacionales de datos que revisaremos con asesoría jurídica antes de ofrecer el servicio a clientes de la UE.</p></div>
+        <div class="card"><h3>¿Tienes requisitos concretos?</h3><p class="muted">Si tu red necesita saber algo concreto (ubicación, subencargados, retención), <a href={u('/demo/')}>escríbenos</a>: nos ayuda a definir el producto. Consulta también la <a href={u('/legal/privacidad/')}>política de privacidad (borrador)</a>.</p></div>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

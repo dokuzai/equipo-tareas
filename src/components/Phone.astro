@@ -1,0 +1,8 @@
+---
+import { img } from '../lib/site';
+interface Props { name: string; alt: string; dark?: boolean; width?: number; eager?: boolean }
+const { name, alt, dark = false, width = 260, eager = false } = Astro.props;
+---
+<figure class="phone" style={`--w:${width}px`}>
+  <img src={img(`${name}-${dark ? 'dark' : 'light'}.webp`)} alt={alt} width="520" height="1125" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</figure>

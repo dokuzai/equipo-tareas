@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import Draft from './Draft.astro';
+import { u } from '../lib/site';
+interface Props { title: string; lead?: string }
+const { title, lead } = Astro.props;
+---
+<Base>
+  <PageHead kicker="Legal · borrador" title={title} lead={lead} />
+  <div class="narrow prose">
+    <Draft />
+    <slot />
+    <hr style="border:0;border-top:1px solid var(--line);margin:2.5em 0 1em" />
+    <p class="small muted">Otros documentos: <a href={u('/legal/aviso-legal/')}>Aviso legal</a> · <a href={u('/legal/privacidad/')}>Privacidad</a> · <a href={u('/legal/cookies/')}>Cookies</a> · <a href={u('/legal/terminos/')}>Términos</a></p>
+  </div>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Legal from '../../components/Legal.astro';
+import { SITE } from '../../lib/site';
+---
+<Legal title="Política de cookies" lead="Qué almacenamiento utiliza este sitio en tu dispositivo.">
+  <p><em>Última actualización: [PENDIENTE: fecha].</em></p>
+  <h2>1. Resumen</h2>
+  <p>A fecha de este borrador, este sitio web <strong>no utiliza cookies propias ni de terceros</strong> y no incorpora herramientas de analítica, publicidad ni redes sociales incrustadas. Por ese motivo no mostramos un banner de cookies. [PENDIENTE: verificar con una auditoría técnica antes de publicar.]</p>
+  <h2>2. Servidor de alojamiento</h2>
+  <p>La web se aloja en GitHub Pages. El proveedor puede tratar datos técnicos de la conexión según su propia política. [PENDIENTE: revisar si genera cookies o almacenamiento.]</p>
+  <h2>3. Cambios</h2>
+  <p>Si añadimos analítica u otros servicios que usen cookies, actualizaremos esta política y solicitaremos tu consentimiento cuando la ley lo exija. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</Legal>
