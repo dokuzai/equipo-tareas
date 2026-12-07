@@ -2,16 +2,23 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { PAGES, SITE, u, img } from '../lib/site';
 
-interface Props { title?: string; description?: string; noindex?: boolean; image?: string; }
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string; jsonld?: Record<string, unknown>[]; }
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 const info = PAGES.find((p) => p.path === path);
-const { title = info?.title ?? SITE.name, description = info?.desc ?? '', noindex = false, image = 'og-image.jpg' } = Astro.props;
+const { title = info?.title ?? SITE.name, description = info?.desc ?? '', noindex = false, image = 'og-image.jpg', jsonld = [] } = Astro.props;
 const fullTitle = path === '/' ? title : `${title} · ${SITE.name}`;
 const origin = SITE.origin.replace(/\/$/, '');
 const canonical = `${origin}${Astro.url.pathname}`;
 const ogImage = `${origin}${img(image)}`;
+// Structured data: the organisation and the site on every page, plus whatever the page adds (e.g. FAQPage).
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.company, url: `${origin}${u('/')}`, email: SITE.email, logo: `${origin}${img('apple-touch-icon.png')}` },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${origin}${u('/')}`, inLanguage: 'es' },
+  ...jsonld,
+];
 ---
 <!doctype html>
 <html lang="es">
@@ -26,7 +33,8 @@ const ogImage = `${origin}${img(image)}`;
     <link rel="icon" type="image/png" href={img('favicon.png')} />
     <link rel="apple-touch-icon" href={img('apple-touch-icon.png')} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={SITE.locales[0]} />
+    {SITE.locales.slice(1).map((l) => <meta property="og:locale:alternate" content={l} />)}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -38,12 +46,14 @@ const ogImage = `${origin}${img(image)}`;
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
   <body>
     <a class="skip" href="#main">Saltar al contenido</a>
     <Header current={path} />
     <main id="main"><slot /></main>
     <Footer />
+    <CookieConsent />
     <script is:inline>
       (function () {
         var b = document.querySelector('.menu-btn'), n = document.getElementById('site-nav');

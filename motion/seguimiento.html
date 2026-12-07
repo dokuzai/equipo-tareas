@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de una tarea</title>
+<meta name="claude:search" content="Animación del día de una tarea en Equipo Tareas: se asigna, llega un recordatorio, el agente la acepta, recibe un aviso antes de la hora, se atrasa, el responsable recibe una alerta y al final se marca como hecha con su resultado. Una línea de tiempo de 8:00 a 20:00 con un marcador que avanza, el móvil de la agente y el panel del responsable que cambian a la vez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product film for agency owners, steady and reassuring
+   IDEA a working day as a departure board: one task travels along the clock and every stop leaves a trace
+   PICTURE the day line 8:00 to 20:00 with a travelling marker, above the agent's phone and the manager's board reacting
+   COLOUR deep teal field edge to edge, white devices, amber for warnings, red for overdue, teal for done
+   TYPE Outfit 700 titles and clock, Inter for screens
+   LAYOUT laptop: title, the day line full width, phone and board side by side; phone: line, then phone, then board */
+:root{color-scheme:light dark;--field:light-dark(#0f766e,#0b3f3b);--on:#f2fbf9;--dev:light-dark(#ffffff,#12201f);--scr:light-dark(#f7f7f5,#0e1a19);--ink:light-dark(#1c1c1a,#e8efee);--quiet:light-dark(#6b6b66,#9fb3b0);--line:light-dark(#e4e3df,#25403d);--brand:#0f766e;--brandsoft:light-dark(#e3f3f1,#163a37);--warn:#f5a524;--warnsoft:light-dark(#fff4dc,#3d300f);--bad:light-dark(#b91c1c,#f87171);--badsoft:light-dark(#fdecec,#3d1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--field);color:var(--on);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h1{font:700 clamp(30px,4.4vw,48px)/1.05 Outfit,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;max-width:22ch}
+.lead{margin:0;max-width:62ch;color:color-mix(in srgb,var(--on) 82%,transparent)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.ctl{display:flex;gap:8px}
+.ctl button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--on) 55%,transparent);background:transparent;color:var(--on);cursor:pointer}
+.ctl button:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+/* the day line */
+.day{margin-top:clamp(24px,3vw,40px)}
+.now{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;min-height:3.2em}
+.clock{font:700 clamp(36px,5vw,56px)/1 Outfit,Inter;font-variant-numeric:tabular-nums;white-space:nowrap}
+.what{font:600 clamp(17px,2vw,21px)/1.3 Inter;max-width:44ch}
+.track{position:relative;height:64px;margin:14px 6px 0}
+.rail{position:absolute;left:0;right:0;top:22px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--on) 22%,transparent)}
+.done{position:absolute;left:0;top:22px;height:6px;border-radius:3px;background:var(--on);width:0}
+.due{position:absolute;top:8px;height:34px;width:2px;background:var(--warn);transform:translateX(-1px)}
+.duel{position:absolute;top:-14px;font:600 12px Inter;color:var(--warn);transform:translateX(-50%);white-space:nowrap}
+.stop{all:unset;cursor:pointer;position:absolute;top:13px;width:24px;height:24px;margin-left:-12px;border-radius:50%;display:grid;place-items:center}
+.stop::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--field);border:3px solid color-mix(in srgb,var(--on) 60%,transparent);transition:background .3s,border-color .3s}
+.stop.hit::before{background:var(--c,var(--on));border-color:var(--on)}
+.tok{position:absolute;top:9px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--on);box-shadow:0 0 0 6px color-mix(in srgb,var(--on) 25%,transparent);left:0}
+.ticks{position:absolute;left:0;right:0;top:44px;font:500 12px Inter;color:color-mix(in srgb,var(--on) 70%,transparent)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+/* screens */
+.pair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,36px);margin-top:clamp(20px,3vw,32px);align-items:start}
+.dev{background:var(--dev);color:var(--ink);border-radius:26px;padding:12px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.22)}
+.bar{display:flex;justify-content:space-between;font:600 12px Inter;color:var(--quiet);padding:2px 10px 8px}
+.scr{border-radius:16px;background:var(--scr);padding:14px;min-height:340px}
+.t{font:700 18px/1.2 Outfit,Inter;margin:0 0 10px}
+.msg{background:var(--dev);border:1px solid var(--line);border-left:4px solid var(--c,var(--brand));border-radius:12px;padding:9px 12px;font-size:14px;margin-bottom:8px;display:none}
+.msg.on{display:block;animation:in .45s ease-out}
+.msg time{float:right;color:var(--quiet);font-size:12px;margin-left:8px}
+.msg strong{display:block;font-size:14px}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--dev);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat span{font-size:13px;color:var(--quiet);white-space:nowrap}
+.stat b{display:block;font:700 28px/1.1 Outfit,Inter;font-variant-numeric:tabular-nums;transition:color .3s}
+.stat.bad b{color:var(--bad)}
+.row{background:var(--dev);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.row p{margin:2px 0 0;color:var(--quiet)}
+.chip{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font:600 12px Inter;background:var(--brandsoft);color:var(--brand);white-space:nowrap}
+.chip.warn{background:var(--warnsoft);color:light-dark(#8a5a00,#f5c66b)}
+.chip.bad{background:var(--badsoft);color:var(--bad)}
+.alert{margin-top:10px}
+.foot{margin:18px 0 0;font-size:13px;color:color-mix(in srgb,var(--on) 70%,transparent)}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.scr{min-height:0}.ticks span:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+  <div class="head">
+    <div>
+      <h1>Ninguna tarea se queda olvidada en un chat.</h1>
+      <p class="lead">Cuando se asigna, empieza el seguimiento: recordatorios a quien la tiene que hacer, aviso al responsable si se atrasa y el resultado guardado al cerrarla.</p>
+    </div>
+    <div class="ctl"><button id="play" type="button">Pausa</button><button id="again" type="button">Repetir</button></div>
+  </div>
+
+  <section class="day" aria-label="El día de la tarea">
+    <div class="now" aria-live="polite"><span class="clock" id="clock">08:00</span><span class="what" id="what">Empieza el día.</span></div>
+    <div class="track" id="track">
+      <div class="rail"></div><div class="done" id="done"></div>
+      <div class="due" id="due"></div><span class="duel" id="duel">vence 17:30</span>
+      <div class="ticks" id="ticks"></div>
+      <div id="stops"></div>
+      <div class="tok" id="tok" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="pair">
+    <div class="dev">
+      <div class="bar"><span>Carlos · agente</span><span>Avisos</span></div>
+      <div class="scr"><p class="t">Avisos</p><div id="feedA"></div></div>
+    </div>
+    <div class="dev">
+      <div class="bar"><span>Javier · responsable</span><span>Mi equipo</span></div>
+      <div class="scr">
+        <div class="stats">
+          <div class="stat"><span>Abiertas</span><b id="nOpen">5</b></div>
+          <div class="stat" id="sLate"><span>Atrasadas</span><b id="nLate">1</b></div>
+          <div class="stat"><span>Hechas hoy</span><b id="nDone">2</b></div>
+        </div>
+        <div class="row"><strong>Llamar al Sr. Pérez por la contraoferta</strong><span class="chip" id="chip">Pendiente de aceptar</span><p id="rowp">Carlos Ruiz · hoy 17:30</p></div>
+        <div class="alert" id="feedM"></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Personas, horas y reglas de aviso de ejemplo; cada organización decide cuándo se recuerda y a quién se avisa.</p>
+</main>
+<script>
+{
+  const START = 8 * 60, END = 20 * 60, RUN = 22000, HOLD = 3500;
+  const EV = [
+    { t: 9 * 60, what: 'Javier dicta la tarea y la confirma.', to: 'A', c: 'var(--brand)', title: 'Nueva tarea de Javier', body: 'Llamar al Sr. Pérez por la contraoferta · hoy 17:30' },
+    { t: 10 * 60 + 30, what: 'Sigue sin aceptar: recordatorio a Carlos.', to: 'A', c: 'var(--warn)', title: 'Recordatorio', body: 'Tienes una tarea sin aceptar.' },
+    { t: 10 * 60 + 45, what: 'Carlos la acepta.', state: 'acc' },
+    { t: 16 * 60 + 30, what: 'Una hora antes: aviso a Carlos.', to: 'A', c: 'var(--warn)', title: 'En una hora', body: 'Llamar al Sr. Pérez · 17:30' },
+    { t: 18 * 60, what: 'Media hora tarde: se marca atrasada y se avisa a Javier.', to: 'M', c: 'var(--bad)', title: 'Tarea atrasada', body: 'Carlos Ruiz · Llamar al Sr. Pérez (vencía 17:30)', state: 'late' },
+    { t: 18 * 60 + 40, what: 'Carlos la cierra con el resultado.', to: 'M', c: 'var(--brand)', title: 'Hecha por Carlos', body: '«Acepta la contraoferta; firma el lunes.»', state: 'done' },
+  ];
+  const DUE = 17 * 60 + 30;
+  const $ = id => document.getElementById(id);
+  const pct = m => ((m - START) / (END - START)) * 100;
+  const hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0');
+  $('ticks').innerHTML = [8, 10, 12, 14, 16, 18, 20].map(h => `<span style="left:${pct(h * 60)}%">${h}:00</span>`).join('');
+  $('due').style.left = pct(DUE) + '%';
+  $('duel').style.left = pct(DUE) + '%';
+  $('stops').innerHTML = EV.map((e, i) => `<button class="stop" type="button" style="left:${pct(e.t)}%;--c:${e.c || 'var(--on)'}" data-i="${i}" aria-label="${hhmm(e.t)}: ${e.what}"></button>`).join('');
+  const msg = e => `<div class="msg" style="--c:${e.c}"><time>${hhmm(e.t)}</time><strong>${e.title}</strong>${e.body}</div>`;
+  $('feedA').innerHTML = EV.filter(e => e.to === 'A').map(msg).reverse().join('');
+  $('feedM').innerHTML = EV.filter(e => e.to === 'M').map(msg).reverse().join('');
+  const msgsA = [...$('feedA').children].reverse(), msgsM = [...$('feedM').children].reverse();
+  const stops = [...document.querySelectorAll('.stop')];
+
+  let last = -1;
+  function render(m) {
+    $('clock').textContent = hhmm(m);
+    $('tok').style.left = pct(m) + '%';
+    $('done').style.width = pct(m) + '%';
+    const hit = EV.filter(e => e.t <= m);
+    if (hit.length !== last) {
+      last = hit.length;
+      $('what').textContent = hit.length ? hit.at(-1).what : 'Empieza el día.';
+      stops.forEach((s, i) => s.classList.toggle('hit', EV[i].t <= m));
+      let a = 0, mm = 0;
+      for (const e of EV) {
+        const on = e.t <= m;
+        if (e.to === 'A') msgsA[a++].classList.toggle('on', on);
+        if (e.to === 'M') msgsM[mm++].classList.toggle('on', on);
+      }
+      const st = hit.filter(e => e.state).map(e => e.state).at(-1);
+      const chip = $('chip');
+      chip.className = 'chip' + (st === 'late' ? ' bad' : !hit.length || !st ? ' warn' : '');
+      chip.textContent = { acc: 'Aceptada', late: 'Atrasada', done: 'Hecha' }[st] || (hit.length ? 'Pendiente de aceptar' : 'Sin asignar');
+      const open = hit.length && st !== 'done' ? 6 : 5;
+      $('nOpen').textContent = open;
+      $('nLate').textContent = st === 'late' ? 2 : 1;
+      $('sLate').classList.toggle('bad', st === 'late');
+      $('nDone').textContent = st === 'done' ? 3 : 2;
+      $('rowp').textContent = st === 'done' ? 'Carlos Ruiz · resultado: acepta la contraoferta' : 'Carlos Ruiz · hoy 17:30';
+    }
+  }
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const playBtn = $('play');
+  let t0 = 0, offset = 0, paused = false, raf = 0;
+  function frame(now) {
+    const e = offset + (now - t0);
+    if (e >= RUN + HOLD) { offset = 0; t0 = now; last = -1; render(START); }
+    else render(START + Math.min(e / RUN, 1) * (END - START));
+    raf = requestAnimationFrame(frame);
+  }
+  function play() { paused = false; playBtn.textContent = 'Pausa'; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  function stop() { paused = true; playBtn.textContent = 'Seguir'; offset += performance.now() - t0; cancelAnimationFrame(raf); }
+  function jump(m) { offset = ((m - START) / (END - START)) * RUN; last = -1; render(m); if (!paused && !reduced) play(); }
+  playBtn.addEventListener('click', () => { if (reduced) return jump(END); paused ? play() : stop(); });
+  $('again').addEventListener('click', () => { offset = 0; last = -1; render(START); if (!reduced) play(); });
+  stops.forEach(s => s.addEventListener('click', () => jump(EV[+s.dataset.i].t)));
+  if (reduced) { playBtn.textContent = 'Ver final'; render(END); } else play();
+}
+</script>
+</body>
+</html>

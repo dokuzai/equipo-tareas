@@ -5,7 +5,7 @@ import Gallery from '../components/Gallery.astro';
 import Pricing from '../components/Pricing.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
-import { u, img, media, mailto, DEMO_BODY, TELEGRAM_BOT_URL } from '../lib/site';
+import { u, img, media, TELEGRAM_BOT_URL } from '../lib/site';
 ---
 <Base>
   <section class="hero">
@@ -15,7 +15,7 @@ import { u, img, media, mailto, DEMO_BODY, TELEGRAM_BOT_URL } from '../lib/site'
         <h1>Un audio. <em>Todo el seguimiento.</em></h1>
         <p class="lead">El manager graba una nota de voz en Telegram. Equipo Tareas crea la tarea, avisa al agente y al cliente, hace el seguimiento tras la visita y escala si algo se retrasa. Pensado para redes inmobiliarias con varios niveles.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href={mailto(undefined, DEMO_BODY)}>Solicitar demo / lista de espera</a>
+          <a class="btn btn-primary" href={u('/demo/#formulario')}>Solicitar demo / lista de espera</a>
           <a class="btn btn-ghost-light" href={u('/como-funciona/')}>Ver cómo funciona</a>
         </div>
         {/* TODO: when the bot exists, set TELEGRAM_BOT_URL in src/lib/site.ts and this button becomes live. */}

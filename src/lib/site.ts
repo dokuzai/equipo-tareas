@@ -13,9 +13,14 @@ export const SITE = {
   tagline: 'Un audio. Todo el seguimiento.',
   company: 'DOKUZ AI FZCO',
   email: 'gert@dokuz.ai',
-  origin: import.meta.env.SITE ?? 'https://dokuzai.github.io',
-  year: 2026,
+  origin: import.meta.env.SITE ?? 'http://localhost:4321',
+  year: new Date().getFullYear(), // build year; the site is rebuilt on every deploy
+  // Spain and Latin America are both main markets: one Spanish site, neutral wording, EUR and USD.
+  locales: ['es_ES', 'es_MX', 'es_CO', 'es_AR', 'es_CL', 'es_PE', 'es_419'],
 };
+
+/** GA4 Measurement ID (G-XXXXXXX). Empty = no analytics and no cookie banner. Set PUBLIC_GA_ID in Vercel. */
+export const GA_ID: string = import.meta.env.PUBLIC_GA_ID ?? '';
 
 // TODO: replace with the real bot link (https://t.me/<bot_username>) once the bot exists.
 // Leave empty: the UI then shows a disabled "próximamente" button instead of an invented URL.
@@ -52,7 +57,7 @@ export const PAGES: PageInfo[] = [
   { path: '/precios/', title: 'Precios', desc: 'Precios de lanzamiento orientativos: Oficina, Agencia y Red, con complementos por puesto y WhatsApp.' },
   { path: '/seguridad/', title: 'Seguridad y privacidad', desc: 'Principios de diseño de seguridad y privacidad de Equipo Tareas, explicados con cuidado y sin promesas que aún no podemos cumplir.' },
   { path: '/faq/', title: 'Preguntas frecuentes', desc: 'Respuestas sobre Telegram, WhatsApp, integraciones con CRM, datos, precios y estado del producto.' },
-  { path: '/demo/', title: 'Solicitar demo / lista de espera', desc: 'Pide una demo o apúntate a la lista de espera de Equipo Tareas escribiéndonos por correo.' },
+  { path: '/demo/', title: 'Solicitar demo / lista de espera', desc: 'Pide una demo o apúntate a la lista de espera de Equipo Tareas con un formulario breve. Para España y América Latina.' },
   { path: '/sobre-nosotros/', title: 'Sobre nosotros', desc: 'Equipo Tareas es un producto de DOKUZ AI FZCO.' },
   { path: '/legal/aviso-legal/', title: 'Aviso legal (borrador)', desc: 'Borrador de aviso legal. Requiere revisión jurídica.', legal: true },
   { path: '/legal/privacidad/', title: 'Política de privacidad (borrador)', desc: 'Borrador de política de privacidad. Requiere revisión jurídica.', legal: true },

@@ -1,10 +1,16 @@
 import { defineConfig } from 'astro/config';
+import vercel from '@astrojs/vercel';
 
-// Project Pages: https://dokuzai.github.io/<repo>/  -> base must match the repo name.
-// The Pages workflow sets SITE_BASE from the repository name; the default is for local builds.
+// Hosted on Vercel: static pages + one serverless route (/api/lead/) that sends the form through Resend.
+// SITE_ORIGIN = public origin used in canonical URLs, Open Graph and the sitemap.
+// On Vercel it falls back to the project's production URL; set SITE_ORIGIN once a custom domain exists.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const origin = process.env.SITE_ORIGIN || (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:4321');
+
 export default defineConfig({
-  site: process.env.SITE_ORIGIN ?? 'https://dokuzai.github.io',
-  base: process.env.SITE_BASE ?? '/equipo-tareas',
+  site: origin,
+  base: process.env.SITE_BASE ?? '/',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  adapter: vercel(),
 });

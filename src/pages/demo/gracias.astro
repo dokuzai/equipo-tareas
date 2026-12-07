@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { u, SITE } from '../../lib/site';
+---
+<Base noindex>
+  <PageHead kicker="Solicitud enviada" title="¡Gracias! Hemos recibido tu solicitud" lead={`Te hemos enviado una confirmación por correo y te responderemos personalmente. Si no la ves en unos minutos, revisa la carpeta de spam o escríbenos a ${SITE.email}.`} />
+  <section class="sec"><div class="wrap center">
+    <div class="btn-row center-row">
+      <a class="btn btn-primary" href={u('/como-funciona/')}>Ver cómo funciona</a>
+      <a class="btn btn-ghost" href={u('/')}>Volver al inicio</a>
+    </div>
+  </div></section>
+</Base>

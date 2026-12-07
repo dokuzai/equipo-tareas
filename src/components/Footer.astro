@@ -1,5 +1,5 @@
 ---
-import { u, SITE } from '../lib/site';
+import { u, SITE, GA_ID } from '../lib/site';
 ---
 <footer class="site-footer">
   <div class="wrap foot-grid">
@@ -41,6 +41,7 @@ import { u, SITE } from '../lib/site';
         <li><a href={u('/legal/privacidad/')}>Política de privacidad</a></li>
         <li><a href={u('/legal/cookies/')}>Política de cookies</a></li>
         <li><a href={u('/legal/terminos/')}>Términos y condiciones</a></li>
+        {GA_ID && <li><button type="button" class="link-btn" data-cc-open>Configurar cookies</button></li>}
       </ul>
     </div>
   </div>

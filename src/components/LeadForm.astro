@@ -1,0 +1,132 @@
+---
+// Demo / waitlist form. Works without JavaScript (normal POST + redirect); with JS it submits in place.
+import { COUNTRIES, TEAM_SIZES, LEVELS, CHANNELS } from '../lib/lead';
+import { u, SITE, mailto, DEMO_BODY } from '../lib/site';
+---
+<form id="formulario" class="lead-form" method="post" action={u('/api/lead/')} novalidate>
+  <div class="f-grid">
+    <label class="f">
+      <span>Nombre y apellidos <b aria-hidden="true">*</b></span>
+      <input name="name" autocomplete="name" required maxlength="100" />
+      <small class="f-err" data-for="name"></small>
+    </label>
+    <label class="f">
+      <span>Correo electrónico <b aria-hidden="true">*</b></span>
+      <input name="email" type="email" autocomplete="email" required maxlength="254" inputmode="email" />
+      <small class="f-err" data-for="email"></small>
+    </label>
+    <label class="f">
+      <span>Empresa / red</span>
+      <input name="company" autocomplete="organization" maxlength="150" />
+    </label>
+    <label class="f">
+      <span>País <b aria-hidden="true">*</b></span>
+      <select name="country" required>
+        <option value="">Elige…</option>
+        {COUNTRIES.map((c) => <option>{c}</option>)}
+      </select>
+      <small class="f-err" data-for="country"></small>
+    </label>
+    <label class="f">
+      <span>Agentes y managers (aprox.)</span>
+      <select name="teamSize"><option value="">—</option>{TEAM_SIZES.map((c) => <option>{c}</option>)}</select>
+    </label>
+    <label class="f">
+      <span>Niveles de jerarquía</span>
+      <select name="levels"><option value="">—</option>{LEVELS.map((c) => <option>{c}</option>)}</select>
+    </label>
+    <label class="f">
+      <span>CRM que usáis</span>
+      <input name="crm" maxlength="100" placeholder="p. ej. Inmovilla, EasyBroker, Wasi…" />
+    </label>
+    <label class="f">
+      <span>Canal preferido</span>
+      <select name="channel"><option value="">—</option>{CHANNELS.map((c) => <option>{c}</option>)}</select>
+    </label>
+  </div>
+  <label class="f">
+    <span>¿Algo más que debamos saber?</span>
+    <textarea name="message" rows="4" maxlength="2000"></textarea>
+  </label>
+
+  <!-- Anti-spam: hidden honeypot + render time. People never see or fill these. -->
+  <div class="hp" aria-hidden="true"><label>No rellenar <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <input type="hidden" name="ts" value={String(Date.now())} /><!-- build time without JS; JS sets page-load time -->
+
+  <label class="f-check">
+    <input type="checkbox" name="waitlist" />
+    <span>Quiero apuntarme a la <strong>lista de espera</strong> y recibir un aviso por correo cuando haya una versión de prueba. (Opcional; puedes darte de baja cuando quieras.)</span>
+  </label>
+  <label class="f-check">
+    <input type="checkbox" name="privacy" required />
+    <span>He leído la <a href={u('/legal/privacidad/')} target="_blank" rel="noopener">política de privacidad</a> y acepto que {SITE.company} trate mis datos para responder a esta solicitud. <b aria-hidden="true">*</b></span>
+  </label>
+  <small class="f-err" data-for="privacy"></small>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+  </div>
+  <p class="f-status" role="status" aria-live="polite"></p>
+  <p class="small muted">¿Prefieres el correo? <a href={mailto(undefined, DEMO_BODY)}>Escríbenos a {SITE.email}</a>.</p>
+</form>
+
+<script is:inline>
+  (function () {
+    var f = document.getElementById('formulario');
+    if (!f || !window.fetch) return;
+    var el = f.elements;
+    el.ts.value = String(Date.now());
+    var plan = new URLSearchParams(location.search).get('plan');
+    if (plan && /^[\w áéíóúñ-]{1,30}$/i.test(plan) && !el.message.value) el.message.value = 'Me interesa el plan ' + plan + '.';
+    var status = f.querySelector('.f-status'), btn = f.querySelector('button[type=submit]');
+    var MSG = {
+      rate: 'Has enviado varias solicitudes seguidas. Espera unos minutos o escríbenos por correo.',
+      send: 'No hemos podido enviar tu solicitud ahora mismo. Inténtalo de nuevo en unos minutos o escríbenos por correo.',
+      invalid: 'Revisa los campos marcados.',
+      net: 'Sin conexión. Comprueba tu red e inténtalo de nuevo.'
+    };
+    function showErrors(fields) {
+      f.querySelectorAll('.f-err').forEach(function (e) { e.textContent = (fields && fields[e.dataset.for]) || ''; });
+      f.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+      var first = null;
+      Object.keys(fields || {}).forEach(function (k) { var x = el.namedItem(k); if (x && x.setAttribute) { x.setAttribute('aria-invalid', 'true'); first = first || x; } });
+      if (first) first.focus();
+    }
+    function check() {
+      var e = {};
+      if (el.namedItem('name').value.trim().length < 2) e.name = 'Indica tu nombre.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.email.value.trim())) e.email = 'Indica un correo electrónico válido.';
+      if (!el.country.value) e.country = 'Elige tu país.';
+      if (!el.privacy.checked) e.privacy = 'Debes aceptar la política de privacidad para que podamos responderte.';
+      return e;
+    }
+    // Clear a field's error as soon as the person fixes it.
+    f.addEventListener('input', function (ev) { clearField(ev.target); });
+    f.addEventListener('change', function (ev) { clearField(ev.target); });
+    function clearField(t) {
+      if (!t || !t.name || t.getAttribute('aria-invalid') !== 'true') return;
+      t.removeAttribute('aria-invalid');
+      var e = f.querySelector('.f-err[data-for="' + t.name + '"]'); if (e) e.textContent = '';
+    }
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var errs = check();
+      showErrors(errs);
+      if (Object.keys(errs).length) { status.textContent = MSG.invalid; return; }
+      btn.disabled = true; status.textContent = 'Enviando…';
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'send' }; }); })
+        .then(function (d) {
+          if (d.ok) {
+            if (window.gtag) window.gtag('event', 'generate_lead', { waitlist: el.waitlist.checked });
+            location.href = f.action.replace(/api\/lead\/?$/, 'demo/gracias/');
+            return;
+          }
+          showErrors(d.fields);
+          status.textContent = MSG[d.error] || MSG.send;
+          btn.disabled = false;
+        })
+        .catch(function () { status.textContent = MSG.net; btn.disabled = false; });
+    });
+  })();
+</script>
