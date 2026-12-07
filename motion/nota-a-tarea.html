@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De la voz a la tarea</title>
+<meta name="claude:search" content="Animación en cinco pasos de Equipo Tareas: un responsable dicta una nota de voz, el sistema la transcribe, reconoce a la persona, el día y el inmueble, el responsable confirma la tarjeta y la agente la recibe en su móvil. Gráfico animado de producto en verde azulado con dos teléfonos y una tarjeta de confirmación, con controles de pausa y pasos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product film for agency owners, calm and confident
+   IDEA the real screens of the app, acting out one note from voice to the agent's phone
+   PICTURE manager phone, the confirmation card, agent phone, linked by a travelling pulse
+   COLOUR deep teal field (the app's brand) edge to edge, white devices, coral for the voice
+   TYPE Outfit 700 for titles, Inter for the screens
+   LAYOUT laptop: title strip, three devices in a row, steps under; phone: one device at a time */
+:root{color-scheme:light dark;--field:light-dark(#0f766e,#0b3f3b);--field2:light-dark(#0c5f59,#082e2b);--on:#f2fbf9;--dev:light-dark(#ffffff,#12201f);--ink:light-dark(#1c1c1a,#e8efee);--quiet:light-dark(#6b6b66,#9fb3b0);--line:light-dark(#e4e3df,#25403d);--brand:#0f766e;--brandsoft:light-dark(#e3f3f1,#163a37);--voice:#ff6b4a;--hl:light-dark(#fff1c2,#4a3e12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--field);color:var(--on);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h1{font:700 clamp(30px,4.4vw,48px)/1.05 Outfit,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;max-width:20ch}
+.lead{margin:0;max-width:60ch;color:color-mix(in srgb,var(--on) 82%,transparent)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.ctl{display:flex;gap:8px}
+.ctl button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--on) 55%,transparent);background:transparent;color:var(--on);cursor:pointer}
+.ctl button:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+.ctl button:focus-visible,.steps button:focus-visible{outline:3px solid var(--voice);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:clamp(20px,3vw,36px);position:relative}
+.dev{background:var(--dev);color:var(--ink);border-radius:34px;padding:14px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.22);transition:opacity .5s,transform .5s}
+.phone{aspect-ratio:9/17.5;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;font:600 12px Inter;color:var(--quiet);padding:4px 10px 10px}
+.scr{flex:1;border-radius:22px;background:light-dark(#f7f7f5,#0e1a19);padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.who{font:600 13px Inter;color:var(--quiet)}
+.t{font:700 18px/1.2 Outfit,Inter,sans-serif;margin:0}
+.dim{opacity:.38;transform:scale(.97)}
+/* manager phone */
+.rec{margin-top:auto;display:grid;place-items:center;gap:10px;padding-bottom:6px}
+.btn{width:76px;height:76px;border-radius:50%;background:var(--voice);display:grid;place-items:center;position:relative}
+.btn::after{content:"";width:26px;height:26px;border-radius:6px;background:#fff;transition:border-radius .3s}
+.s1 .btn::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--voice);animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:.9}to{transform:scale(1.35);opacity:0}}
+.wave{display:flex;gap:4px;align-items:center;height:64px}
+.wave i{width:5px;border-radius:3px;background:var(--voice);height:8px;transition:height .25s}
+.s1 .wave i{animation:wv .9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s)}
+@keyframes wv{from{height:8px}to{height:calc(14px + var(--h)*44px)}}
+.time{font:600 15px Inter;font-variant-numeric:tabular-nums}
+.said{font-size:14px;line-height:1.45;background:var(--dev);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:7.5em}
+.said span{opacity:0;transition:opacity .2s,background .4s}
+.st2 .said span{opacity:1;transition-delay:calc(var(--i)*70ms),0s}
+.st3 .said span.k{background:var(--hl);border-radius:4px}
+.sent{font:600 13px Inter;color:var(--brand);opacity:0;transition:opacity .4s}
+.st4 .sent{opacity:1}
+/* card */
+.card{border-radius:18px;padding:clamp(16px,2vw,24px)}
+.card h2{font:700 20px Outfit,Inter;margin:0 0 4px}
+.card .sub{margin:0 0 14px;color:var(--quiet);font-size:14px}
+.f{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.f b{font-weight:500;color:var(--quiet)}
+.f em{font-style:normal;justify-self:start;padding:3px 10px;border-radius:8px;background:var(--brandsoft);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;transition-delay:calc(var(--d)*350ms)}
+.f small{grid-column:2;color:var(--quiet);font-size:13px;opacity:0;transition:opacity .4s;transition-delay:calc(var(--d)*350ms + .2s)}
+.st3 .f em{opacity:1;transform:none}.st3 .f small{opacity:1}
+.go{margin-top:14px;display:flex;align-items:center;gap:12px}
+.ok{font:600 15px Inter;color:#fff;background:var(--brand);border-radius:10px;padding:11px 18px;transition:transform .2s,box-shadow .2s}
+.s4 .ok{transform:scale(.95);box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 25%,transparent)}
+.tick{font:600 14px Inter;color:var(--brand);opacity:0;transition:opacity .4s .3s}
+.st4 .tick{opacity:1}
+/* agent phone */
+.note{background:var(--dev);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;opacity:0;transform:translateY(-24px);transition:opacity .45s,transform .45s}
+.note strong{display:block;font-size:13px}
+.st5 .note{opacity:1;transform:none}
+.task{background:var(--dev);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;opacity:0;transition:opacity .5s .5s}
+.st5 .task{opacity:1}
+.task p{margin:2px 0 0;color:var(--quiet)}
+.acc{display:inline-block;margin-top:10px;background:var(--brand);color:#fff;border-radius:8px;padding:6px 14px;font-weight:600}
+.empty{color:var(--quiet);font-size:13px}
+.st5 .empty{display:none}
+.lbl{font:600 13px Inter;text-align:center;margin-top:12px;color:color-mix(in srgb,var(--on) 80%,transparent)}
+/* steps */
+.steps{list-style:none;margin:clamp(20px,3vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.steps button{all:unset;cursor:pointer;display:block;width:100%;padding:12px 0 4px;border-top:3px solid color-mix(in srgb,var(--on) 25%,transparent);position:relative}
+.steps button::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:0;background:var(--on)}
+.steps .on button::before{animation:fill var(--dur) linear forwards}
+.steps .done button::before{width:100%}
+.paused .steps .on button::before{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.steps strong{display:block;font:700 17px Outfit,Inter}
+.steps span{font-size:14px;color:color-mix(in srgb,var(--on) 75%,transparent)}
+.steps li:not(.on):not(.done) strong{opacity:.6}
+.foot{margin:18px 0 0;font-size:13px;color:color-mix(in srgb,var(--on) 70%,transparent)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto}.stage>div{display:none}.stage>div.cur{display:block}.dim{opacity:1;transform:none}.phone{aspect-ratio:auto;min-height:520px}.steps{grid-template-columns:minmax(0,1fr)}.steps li:not(.on){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band" id="root">
+  <div class="head">
+    <div>
+      <h1>Dictas la tarea. La revisas. Le llega a tu agente.</h1>
+      <p class="lead">Un responsable habla 15 segundos al móvil. Equipo Tareas entiende quién, qué, dónde y cuándo, y solo la envía cuando él confirma.</p>
+    </div>
+    <div class="ctl"><button id="play" type="button">Pausa</button><button id="again" type="button">Repetir</button></div>
+  </div>
+
+  <div class="stage">
+    <div id="d1"><div class="dev phone">
+      <div class="bar"><span>10:42</span><span>Javier · responsable</span></div>
+      <div class="scr">
+        <p class="t">Dictar una tarea</p>
+        <div class="said" id="said"></div>
+        <div class="rec"><div class="wave" id="wave"></div><div class="btn" aria-hidden="true"></div><span class="time" id="clock">0:00</span><span class="sent">Enviada a revisión ✓</span></div>
+      </div>
+    </div><div class="lbl">El responsable habla</div></div>
+
+    <div id="d2"><div class="dev card">
+      <h2>Revisa antes de enviar</h2>
+      <p class="sub">Lo que entendimos de la nota</p>
+      <div class="f" style="--d:0"><b>Qué</b><em>Enseñar el ático de Goya 14</em></div>
+      <div class="f" style="--d:1"><b>Para quién</b><em>Guadalupe Martínez</em><small>Dijo «Lupita»: es su apodo</small></div>
+      <div class="f" style="--d:2"><b>Cuándo</b><em>Mañana · 11:00</em><small>«mañana a las once»</small></div>
+      <div class="f" style="--d:3"><b>Cliente</b><em>Familia Ortega</em></div>
+      <div class="f" style="--d:4"><b>Después</b><em>Llamar para contar cómo fue</em></div>
+      <div class="go"><span class="ok">Confirmar y enviar</span><span class="tick">Tarea creada ✓</span></div>
+    </div><div class="lbl">La tarjeta de confirmación</div></div>
+
+    <div id="d3"><div class="dev phone">
+      <div class="bar"><span>10:43</span><span>Guadalupe · agente</span></div>
+      <div class="scr">
+        <div class="note"><strong>Nueva tarea de Javier</strong>Enseñar el ático de Goya 14 · mañana 11:00</div>
+        <p class="t">Mis tareas</p>
+        <div class="who">Mañana</div>
+        <div class="task"><strong>Enseñar el ático de Goya 14 a la familia Ortega</strong><p>Visita · 11:00 · Pendiente de aceptar</p><p>Después: llamar a Javier</p><span class="acc">Aceptar</span></div>
+        <p class="empty">Nada pendiente para mañana.</p>
+      </div>
+    </div><div class="lbl">La agente la recibe</div></div>
+  </div>
+
+  <ol class="steps" id="steps">
+    <li><button type="button"><strong>1 · Grabar</strong><span>Habla como lo diría por teléfono</span></button></li>
+    <li><button type="button"><strong>2 · Transcribir</strong><span>La voz pasa a texto, con los nombres del equipo</span></button></li>
+    <li><button type="button"><strong>3 · Entender</strong><span>Quién, qué, dónde y cuándo, con las dudas marcadas</span></button></li>
+    <li><button type="button"><strong>4 · Confirmar</strong><span>Nada se envía sin que el responsable lo vea</span></button></li>
+    <li><button type="button"><strong>5 · Recibir</strong><span>La agente la acepta o la rechaza con un motivo</span></button></li>
+  </ol>
+  <p class="foot">Personas, inmueble y horas de ejemplo.</p>
+</main>
+<script>
+{
+  const root = document.getElementById('root');
+  const words = 'Oye, que Lupita le enseñe mañana a las once el ático de Goya catorce a la familia Ortega, y que después me llame para contarme cómo ha ido.'.split(' ');
+  const keys = new Set([2, 5, 6, 7, 8, 10, 11, 12, 13, 16, 17, 20, 21, 22]);
+  document.getElementById('said').innerHTML = words.map((w, i) => `<span style="--i:${i}"${keys.has(i) ? ' class="k"' : ''}>${w}</span>`).join(' ');
+  const hs = [.3, .7, .5, 1, .6, .9, .4, .8, .55, 1, .35, .75, .6, .9, .45];
+  document.getElementById('wave').innerHTML = hs.map((h, i) => `<i style="--i:${i};--h:${h}"></i>`).join('');
+  const DUR = [4200, 3400, 4200, 2600, 4400];
+  const cur = [0, 0, 1, 1, 2];
+  const items = [...document.querySelectorAll('#steps li')];
+  const devs = ['d1', 'd2', 'd3'].map(id => document.getElementById(id));
+  const clock = document.getElementById('clock');
+  const playBtn = document.getElementById('play');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let step = 0, timer = null, left = 0, started = 0, paused = false, tick = null;
+
+  function show(n) {
+    step = n;
+    root.className = 'band s' + n + ' ' + Array.from({ length: n }, (_, i) => 'st' + (i + 1)).join(' ') + (paused ? ' paused' : '');
+    items.forEach((li, i) => { li.className = i + 1 < n ? 'done' : i + 1 === n ? 'on' : ''; li.style.setProperty('--dur', DUR[i] + 'ms'); });
+    devs.forEach((d, i) => { d.classList.toggle('cur', i === cur[n - 1]); d.firstElementChild.classList.toggle('dim', i !== cur[n - 1]); });
+    clearInterval(tick);
+    if (n === 1) { let s = 0; clock.textContent = '0:00'; tick = setInterval(() => { if (!paused) clock.textContent = '0:' + String(Math.min(++s * 4, 15)).padStart(2, '0'); }, 1000); }
+    else clock.textContent = '0:15';
+  }
+  function schedule(ms) { clearTimeout(timer); left = ms; started = performance.now(); timer = setTimeout(next, ms); }
+  function next() { const n = step === 5 ? 1 : step + 1; restartBars(); show(n); schedule(DUR[n - 1]); }
+  function restartBars() { items.forEach(li => { const b = li.firstElementChild; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }); }
+  function go(n) { paused = false; playBtn.textContent = 'Pausa'; restartBars(); show(n); if (!reduced) schedule(DUR[n - 1]); }
+  playBtn.addEventListener('click', () => {
+    if (reduced) { go(step === 5 ? 1 : step + 1); return; }
+    paused = !paused;
+    playBtn.textContent = paused ? 'Seguir' : 'Pausa';
+    root.classList.toggle('paused', paused);
+    if (paused) { clearTimeout(timer); left -= performance.now() - started; } else schedule(Math.max(left, 300));
+  });
+  document.getElementById('again').addEventListener('click', () => go(1));
+  items.forEach((li, i) => li.firstElementChild.addEventListener('click', () => go(i + 1)));
+  if (reduced) { playBtn.textContent = 'Siguiente'; show(5); } else go(1);
+}
+</script>
+</body>
+</html>
