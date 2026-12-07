@@ -1,6 +1,6 @@
 ---
 import { TIERS } from '../lib/content';
-import { mailto, DEMO_BODY } from '../lib/site';
+import { u } from '../lib/site';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
@@ -18,7 +18,7 @@ const { compact = false } = Astro.props;
       <p class="muted">{t.blurb}</p>
       <div class="price"><span class="p-eur">€{t.eur}</span><span class="p-usd" hidden>${t.usd}</span> <small>/ mes</small></div>
       {!compact && (<ul class="checks">{t.items.map((i) => <li>{i}</li>)}</ul>)}
-      <a class="btn btn-ghost" href={mailto(`Interés en el plan ${t.name} — Equipo Tareas`, DEMO_BODY)} style={compact ? 'margin-top:1.2em' : ''}>Lo quiero probar</a>
+      <a class="btn btn-ghost" href={u(`/demo/?plan=${encodeURIComponent(t.name)}#formulario`)} style={compact ? 'margin-top:1.2em' : ''}>Lo quiero probar</a>
     </div>
   ))}
 </div>
@@ -34,5 +34,11 @@ const { compact = false } = Astro.props;
         document.querySelectorAll('[data-eur]').forEach(function (e) { e.textContent = e.getAttribute(c === 'eur' ? 'data-eur' : 'data-usd'); });
       });
     });
+    // Latin America is a main market: show USD by default to visitors in an American time zone.
+    try {
+      if (/^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+        var usd = document.querySelector('.cur button[data-cur=usd]'); if (usd) usd.click();
+      }
+    } catch (e) {}
   })();
 </script>

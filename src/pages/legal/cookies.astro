@@ -1,13 +1,37 @@
 ---
 import Legal from '../../components/Legal.astro';
-import { SITE } from '../../lib/site';
+import { SITE, u } from '../../lib/site';
 ---
-<Legal title="Política de cookies" lead="Qué almacenamiento utiliza este sitio en tu dispositivo.">
+<Legal title="Política de cookies" lead="Qué cookies y qué almacenamiento utiliza este sitio en tu dispositivo, y cómo cambiar tu elección.">
   <p><em>Última actualización: [PENDIENTE: fecha].</em></p>
-  <h2>1. Resumen</h2>
-  <p>A fecha de este borrador, este sitio web <strong>no utiliza cookies propias ni de terceros</strong> y no incorpora herramientas de analítica, publicidad ni redes sociales incrustadas. Por ese motivo no mostramos un banner de cookies. [PENDIENTE: verificar con una auditoría técnica antes de publicar.]</p>
-  <h2>2. Servidor de alojamiento</h2>
-  <p>La web se aloja en GitHub Pages. El proveedor puede tratar datos técnicos de la conexión según su propia política. [PENDIENTE: revisar si genera cookies o almacenamiento.]</p>
-  <h2>3. Cambios</h2>
-  <p>Si añadimos analítica u otros servicios que usen cookies, actualizaremos esta política y solicitaremos tu consentimiento cuando la ley lo exija. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+  <h2>1. Qué son las cookies</h2>
+  <p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador. Algunas son necesarias para que la web funcione; otras, como las de analítica, solo se usan si las aceptas.</p>
+
+  <h2>2. Qué usamos</h2>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Nombre</th><th>Titular</th><th>Tipo y finalidad</th><th>Duración</th></tr></thead>
+      <tbody>
+        <tr><td><code>et-consent</code> (almacenamiento local)</td><td>{SITE.company}</td><td><strong>Técnica, necesaria.</strong> Recuerda si aceptaste o rechazaste la analítica. No te identifica.</td><td>12 meses; después volvemos a preguntarte</td></tr>
+        <tr><td><code>_ga</code></td><td>Google (Google Analytics 4)</td><td><strong>Analítica, solo con tu consentimiento.</strong> Distingue visitantes de forma seudónima para contar visitas.</td><td>2 años</td></tr>
+        <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google (Google Analytics 4)</td><td><strong>Analítica, solo con tu consentimiento.</strong> Mantiene el estado de la sesión.</td><td>2 años</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Hasta que aceptas, la web <strong>no carga Google Analytics</strong> ni ningún otro código de Google. No usamos cookies de publicidad ni de redes sociales, y no hemos activado las funciones publicitarias de Google Analytics. [PENDIENTE: verificar con una auditoría técnica antes de publicar.]</p>
+
+  <h2>3. Para qué usamos Google Analytics</h2>
+  <p>Para saber, de forma agregada, cuántas personas visitan la web, qué páginas consultan, desde qué país y tipo de dispositivo, y cuántas envían el formulario de demo. No lo usamos para hacer perfiles publicitarios. Google Analytics 4 no registra ni almacena direcciones IP. Conservamos los datos de Analytics durante [PENDIENTE: 2 o 14 meses, según la configuración de retención de GA4].</p>
+  <p>Google actúa como encargado del tratamiento y puede tratar datos fuera de tu país, incluido en Estados Unidos. Más información en <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener">cómo usa Google los datos de los sitios que usan sus servicios</a>. [PENDIENTE: confirmar garantías de transferencia (Marco de Privacidad de Datos UE-EE. UU. / cláusulas contractuales tipo) y aceptar las condiciones de tratamiento de datos de Google Analytics.]</p>
+
+  <h2>4. Cómo aceptar, rechazar o cambiar tu elección</h2>
+  <p>La primera vez que entras te mostramos un aviso con las opciones «Aceptar», «Rechazar» y «Configurar». Puedes cambiar de opinión en cualquier momento desde el enlace <button type="button" class="link-btn" data-cc-open>Configurar cookies</button> (también en el pie de cada página). Si retiras el consentimiento, dejamos de cargar Google Analytics y borramos sus cookies de este sitio.</p>
+  <p>También puedes bloquear o borrar cookies desde la configuración de tu navegador.</p>
+
+  <h2>5. Alojamiento y formulario</h2>
+  <p>La web se aloja en Vercel. Vercel no instala cookies en tu navegador al visitarla, pero trata datos técnicos de la conexión (como la dirección IP) para servir la página y protegerla. El formulario de demo no usa cookies. [PENDIENTE: confirmar.] Más detalles en la <a href={u('/legal/privacidad/')}>política de privacidad</a>.</p>
+
+  <h2>6. Cambios</h2>
+  <p>Si añadimos nuevas cookies o finalidades, actualizaremos esta política y volveremos a pedirte el consentimiento. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 </Legal>

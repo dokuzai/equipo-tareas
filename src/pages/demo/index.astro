@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { TELEGRAM_BOT_URL } from '../../lib/site';
+---
+<Base>
+  <PageHead kicker="Demo / Contacto" title="Solicita una demo o apúntate a la lista de espera" lead="Cuéntanos cómo trabaja tu equipo y te respondemos personalmente. Para España y toda América Latina." />
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid g-form">
+        <div class="card">
+          <h2 style="font-size:1.4rem">Tu solicitud</h2>
+          <LeadForm />
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h2 style="font-size:1.2rem">En Telegram</h2>
+            {TELEGRAM_BOT_URL
+              ? <p><a class="btn btn-primary" href={TELEGRAM_BOT_URL}>Abrir en Telegram</a></p>
+              : <p class="muted">El bot de Telegram aún no está disponible. Cuando exista, el enlace aparecerá aquí.</p>}
+          </div>
+          <div class="card">
+            <h2 style="font-size:1.2rem">Qué pasa después</h2>
+            <ol class="mini-steps">
+              <li><strong>Recibes una confirmación</strong> por correo al momento.</li>
+              <li><strong>Te respondemos</strong> y te proponemos una demostración con una estructura parecida a la tuya.</li>
+              <li><strong>Si encaja, piloto</strong> con una o dos oficinas en cuanto haya una versión disponible.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
