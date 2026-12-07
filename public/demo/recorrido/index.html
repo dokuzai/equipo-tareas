@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorrido · Equipo Tareas</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Recorrido animado de Equipo Tareas: el día del responsable y de la agente, avisos, paneles, estadísticas y organigrama.">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product tour for agency owners, confident and honest about what is ready
+   IDEA the agency's own organisation chart, alive: tasks go down the branches, results come back up
+   PICTURE the chart of one agency in the first screen; below, each part of the product acting out its job
+   COLOUR deep teal field (the app's brand), white devices, coral for voice, amber warnings, red overdue
+   TYPE Outfit 700 for titles and figures, Inter for screens and text
+   LAYOUT laptop: title over the full-width chart; each section text and steps left, the live screen right; phone: stacked */
+:root{color-scheme:light dark;--field:light-dark(#0f766e,#0b3f3b);--deep:light-dark(#0b4f4a,#06231f);--on:#f2fbf9;--bg:light-dark(#f3f6f5,#0d1716);--dev:light-dark(#ffffff,#13211f);--scr:light-dark(#f7f7f5,#0e1a19);--ink:light-dark(#1c1c1a,#e8efee);--quiet:light-dark(#5f6b68,#9fb3b0);--line:light-dark(#e1e5e3,#25403d);--brand:light-dark(#0f766e,#2dd4bf);--brandsoft:light-dark(#e3f3f1,#163a37);--voice:#ff6b4a;--warn:#f5a524;--warnsoft:light-dark(#fff4dc,#3d300f);--warnink:light-dark(#8a5a00,#f5c66b);--bad:light-dark(#b91c1c,#f87171);--badsoft:light-dark(#fdecec,#3d1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(28px,3.4vw,40px);max-width:24ch}
+p{margin:0 0 12px}
+.lead{max-width:62ch;font-size:17px}
+.hero{background:var(--field);color:var(--on)}
+.hero .lead{color:color-mix(in srgb,var(--on) 85%,transparent)}
+.nav{display:flex;gap:8px;overflow-x:auto;margin:22px 0 0;padding-bottom:4px}
+.nav a{flex:none;color:var(--on);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--on) 45%,transparent);border-radius:999px;padding:8px 14px;font:600 14px Inter}
+.nav a:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--voice);outline-offset:2px}
+.note{font-size:13px;opacity:.8;margin-top:14px}
+/* organisation chart */
+.org{background:var(--dev);color:var(--ink);border-radius:22px;padding:clamp(14px,2vw,22px);margin-top:clamp(20px,3vw,32px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;transition:opacity .4s}
+.hd .nm{font:700 18px Outfit,Inter}
+.hd .kind{font-size:13px;color:var(--quiet)}
+.stat{margin-left:auto;text-align:right;transition:color .4s}
+.stat b{display:block;font:700 26px/1 Outfit,Inter;font-variant-numeric:tabular-nums}
+.stat small{font-size:13px;color:var(--quiet)}
+.offices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;position:relative}
+.office{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:var(--scr);position:relative}
+.office::before{content:"";position:absolute;left:50%;top:-16px;height:14px;border-left:1.5px solid var(--line)}
+.agents{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.p{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--dev);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-size:14px;transition:opacity .4s,box-shadow .4s,border-color .4s}
+.p i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12px Inter;font-style:normal;background:var(--brandsoft);color:var(--brand)}
+.p.mgr{font-weight:600}
+.p.mgr i{background:var(--brand);color:#fff}
+.bd{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,6px);white-space:nowrap;font:600 12px Inter;padding:3px 9px;border-radius:999px;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none}
+.bd.mic{background:var(--voice);color:#fff}
+.bd.new{background:var(--brand);color:#fff}
+.bd.ok{background:var(--brandsoft);color:var(--brand)}
+#h.s1 .jav .mic{opacity:1;transform:translate(-50%,0)}
+#h.s2 .jav .mic{opacity:0}
+#h.s2 .gua{border-color:var(--brand);box-shadow:0 0 0 5px color-mix(in srgb,var(--brand) 20%,transparent)}
+#h.s2 .gua .new{opacity:1;transform:translate(-50%,0)}
+#h.s3 .gua .new{opacity:0}
+#h.s3 .gua .ok{opacity:1;transform:translate(-50%,0)}
+#h.s4 .gua{box-shadow:none}
+#h.s4 .centro .stat,#h.s4 .top .stat{color:var(--brand)}
+.capline{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.capline button{all:unset;cursor:pointer;font:600 14px Inter;padding:7px 12px;border-radius:999px;color:color-mix(in srgb,var(--on) 75%,transparent);border:1.5px solid transparent}
+.capline .on button{color:var(--on);border-color:var(--on)}
+.capline li{list-style:none}
+.capline{padding:0}
+/* sections with a screen */
+.sec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.sec.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.sec.flip>.txt{order:2}
+.cap{list-style:none;margin:18px 0 0;padding:0;counter-reset:c}
+.cap li{counter-increment:c}
+.cap button{all:unset;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;width:100%;padding:9px 0;border-top:1px solid var(--line);color:var(--quiet)}
+.cap button::before{content:counter(c);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px Inter;border:1.5px solid var(--line)}
+.cap .on button{color:var(--ink)}
+.cap .on button::before{background:var(--brand);border-color:var(--brand);color:#fff}
+.cap strong{display:block;font-weight:600}
+.soon{display:inline-block;font:600 12px Inter;padding:1px 8px;border-radius:999px;background:var(--warnsoft);color:var(--warnink);margin-left:6px;vertical-align:1px;white-space:nowrap}
+.dev{background:var(--dev);border-radius:24px;padding:12px;box-shadow:0 2px 0 rgba(0,0,0,.05),0 16px 36px rgba(0,0,0,.14);position:relative}
+.top3{display:flex;justify-content:space-between;font:600 12px Inter;color:var(--quiet);padding:2px 8px 8px}
+.scr{background:var(--scr);border-radius:14px;padding:14px;position:relative;overflow:hidden}
+.phone{max-width:380px;margin-inline:auto}
+.phone .scr{min-height:470px}
+.win .scr{min-height:400px}
+.t{font:700 18px/1.2 Outfit,Inter;margin:0 0 10px}
+.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.k{background:var(--dev);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--quiet)}
+.k b{display:block;font:700 22px/1.1 Outfit,Inter;color:var(--ink);font-variant-numeric:tabular-nums}
+.row{background:var(--dev);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:8px;transition:opacity .4s,transform .4s,border-color .4s}
+.row p{margin:2px 0 0;color:var(--quiet);font-size:13px}
+.chip{display:inline-block;margin-left:4px;padding:1px 9px;border-radius:999px;font:600 12px Inter;white-space:nowrap;background:var(--brandsoft);color:var(--brand)}
+.chip.warn{background:var(--warnsoft);color:var(--warnink)}
+.chip.bad{background:var(--badsoft);color:var(--bad)}
+.sw .b,.sw .c{display:none}
+.recs{display:flex;align-items:center;gap:10px;background:var(--dev);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--voice);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.wave{display:flex;gap:3px;align-items:center;height:24px;flex:1}
+.wave i{width:4px;border-radius:2px;background:var(--voice);height:6px;animation:wv .8s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.11s)}
+@keyframes wv{to{height:calc(6px + var(--h)*18px)}}
+.hide{display:none}
+/* manager scene */
+#m .recs,#m .modal,#m .new{display:none}
+#m.s1 .recs{display:flex}
+#m.s2 .recs{display:none}
+#m.s2 .modal{display:block}
+#m.s3 .modal{display:none}
+#m.s3 .new{display:block;animation:in .45s ease-out}
+#m.s4 .new{border-color:var(--bad)}
+#m.s4 .new .a{display:none}#m.s4 .new .b{display:inline}
+#m.s5 .new{border-color:var(--line)}
+#m.s5 .new .b{display:none}#m.s5 .new .c{display:inline}
+.modal{position:absolute;inset:auto 14px 14px;background:var(--dev);border-radius:14px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:in .4s ease-out}
+.modal h3{font:700 17px Outfit,Inter;margin:0 0 8px}
+.f{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.f b{font-weight:500;color:var(--quiet)}
+.f em{font-style:normal;justify-self:start;background:var(--brandsoft);border-radius:6px;padding:1px 8px}
+.btn{display:inline-block;margin-top:10px;background:var(--brand);color:#fff;border-radius:8px;padding:7px 14px;font:600 14px Inter}
+.btn.ghost{background:none;color:var(--brand);border:1.5px solid var(--brand);padding:5px 12px}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+/* agent scene */
+.ban{position:absolute;left:10px;right:10px;top:10px;z-index:2;background:var(--dev);border:1px solid var(--line);border-left:4px solid var(--c,var(--brand));border-radius:12px;padding:9px 12px;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.16);display:none}
+.ban strong{display:block}
+#a.s1 .ban1{display:block;animation:in .4s ease-out}
+#a.s2 .ban1{display:none}
+#a.s3 .ban2{display:block;animation:in .4s ease-out}
+#a.s4 .ban2{display:none}
+#a .sw .a{display:inline}
+#a.s2 .sw .a{display:none}#a.s2 .sw .b{display:inline}
+#a.s5 .sw .b{display:none}#a.s5 .sw .c{display:inline}
+#a .acts .btn{transition:transform .2s}
+#a.s2 .acts{display:none}
+#a .vr{display:none}
+#a.s4 .vr{display:block}
+#a.s5 .vr .recs{display:none}
+#a .res{display:none;font-size:13px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--brandsoft)}
+#a.s4 .res{display:block}
+#a .fu{display:none}
+#a.s5 .fu{display:block;animation:in .45s ease-out}
+.spacer{height:84px}
+/* notifications */
+.feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.feed{background:var(--dev);border-radius:20px;padding:14px;box-shadow:0 16px 36px rgba(0,0,0,.12);min-height:420px;overflow:hidden}
+.feed h3{font:700 18px Outfit,Inter;margin:2px 4px 10px}
+.n{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:9px 12px;font-size:14px;margin-bottom:8px;background:var(--scr);animation:in .45s ease-out}
+.n strong{display:block}
+.n small{float:right;color:var(--quiet);font-size:12px;margin-left:8px}
+.ch{display:block;font:600 12px Inter;color:var(--quiet);margin-top:4px}
+/* stats */
+.dark{background:var(--deep);color:var(--on)}
+.dark .lead{color:color-mix(in srgb,var(--on) 85%,transparent)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+.kpi{border-top:2px solid color-mix(in srgb,var(--on) 35%,transparent);padding-top:10px}
+.kpi span{font-size:14px;color:color-mix(in srgb,var(--on) 78%,transparent)}
+.kpi b{display:block;font:700 clamp(32px,4vw,48px)/1.05 Outfit,Inter;font-variant-numeric:tabular-nums}
+.kpi.bad b{color:#ffb4a8}
+.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.charts h3{font:700 19px Outfit,Inter;margin:0 0 12px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:14px;border-radius:7px;background:color-mix(in srgb,var(--on) 14%,transparent);overflow:hidden}
+.bar .fl{height:100%;width:0;border-radius:7px;background:var(--on);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar.lo .fl{background:var(--warn)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.fig{position:relative;height:230px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln{fill:none;stroke:var(--on);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s ease-out}
+#s.s3 .ln{stroke-dashoffset:0}
+.fig text{fill:color-mix(in srgb,var(--on) 75%,transparent);font:13px Inter}
+.fig .end{fill:var(--on);font:700 15px Inter;opacity:0;transition:opacity .5s 1.6s}
+#s.s3 .fig .end{opacity:1}
+.dark .cap button{color:color-mix(in srgb,var(--on) 65%,transparent);border-color:color-mix(in srgb,var(--on) 20%,transparent)}
+.dark .cap .on button{color:var(--on)}
+.dark .cap button::before{border-color:color-mix(in srgb,var(--on) 40%,transparent)}
+.dark .cap .on button::before{background:var(--on);color:var(--deep);border-color:var(--on)}
+.dark .soon{background:#3d300f;color:#f5c66b}
+/* visibility */
+#v .org{margin-top:0;box-shadow:0 16px 36px rgba(0,0,0,.12)}
+#v .p,#v .hd{opacity:.25}
+#v[data-s="1"] .gua{opacity:1;border-color:var(--brand)}
+#v[data-s="2"] .centro .p,#v[data-s="2"] .centro .hd{opacity:1}
+#v[data-s="3"] .p,#v[data-s="3"] .hd{opacity:1}
+#v .office::before{display:none}
+.sees{margin-top:14px;font-size:15px;min-height:3em}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.feat h3{font:700 22px Outfit,Inter;margin:0 0 6px}
+.feat ul{list-style:none;margin:0;padding:0}
+.feat li{padding:10px 0;border-top:1px solid var(--line)}
+.feat li strong{display:block;font-weight:600}
+.feat li span{color:var(--quiet);font-size:15px}
+.foot{background:var(--field);color:var(--on)}
+.foot a{color:var(--on)}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:860px){.sec,.sec.flip,.charts,.feeds,.feat{grid-template-columns:minmax(0,1fr)}.sec.flip>.txt{order:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.feed{min-height:0}}
+@media(max-width:560px){.offices{grid-template-columns:minmax(0,1fr)}.office::before{display:none}.stat b{font-size:22px}.bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <h1>Cada tarea baja por el organigrama. Cada resultado vuelve a subir.</h1>
+    <p class="lead">Equipo Tareas sigue la estructura de tu inmobiliaria: dirección, oficinas y agentes. El responsable dicta, el agente lo hace, y los números se actualizan solos para cada nivel.</p>
+    <div class="org" id="h"></div>
+    <ol class="capline" id="hcap">
+      <li><button type="button">1 · Javier dicta una tarea</button></li>
+      <li><button type="button">2 · Le llega a Guadalupe</button></li>
+      <li><button type="button">3 · Guadalupe la cierra</button></li>
+      <li><button type="button">4 · Suben los números de la oficina y de la red</button></li>
+    </ol>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#responsable">Responsable</a><a href="#agente">Agente</a><a href="#avisos">Avisos</a><a href="#paneles">Paneles y estadísticas</a><a href="#jerarquia">Quién ve qué</a><a href="#funciones">Funciones</a>
+    </nav>
+    <p class="note">Inmobiliaria, personas y cifras de ejemplo en toda la página.</p>
+  </div>
+</header>
+
+<section class="band" id="responsable">
+  <div class="wrap sec">
+    <div class="txt">
+      <h2>El responsable reparte el trabajo en segundos</h2>
+      <p class="lead">Dicta como lo diría por teléfono, revisa la tarjeta y la envía. Si alguien la rechaza, la reasigna con un toque.</p>
+      <ol class="cap" data-for="m">
+        <li><button type="button"><span><strong>Dicta la tarea</strong>Hasta 3 minutos, con los apodos del equipo.</span></button></li>
+        <li><button type="button"><span><strong>Revisa la tarjeta</strong>Quién, qué, cuándo y cliente, con las dudas marcadas.</span></button></li>
+        <li><button type="button"><span><strong>La envía</strong>Aparece en su panel como pendiente de aceptar.</span></button></li>
+        <li><button type="button"><span><strong>Ve el rechazo y el motivo</strong>Nada se queda en un chat sin respuesta.</span></button></li>
+        <li><button type="button"><span><strong>La reasigna</strong>Otra agente la acepta.</span></button></li>
+      </ol>
+    </div>
+    <div class="dev win" id="m">
+      <div class="top3"><span>Javier Ortega · Madrid Centro</span><span>Mi equipo</span></div>
+      <div class="scr">
+        <div class="k3"><div class="k">Abiertas<b>6</b></div><div class="k">Atrasadas<b>1</b></div><div class="k">Hechas (7 días)<b>9</b></div></div>
+        <div class="recs"><span class="dot"></span><span>Grabando 0:12</span><div class="wave"></div></div>
+        <p class="t">Tareas abiertas</p>
+        <div class="row new"><strong>Visita al local de Hortaleza con inversores</strong><span class="sw"><span class="chip warn a">Pendiente de aceptar</span><span class="chip bad b">Rechazada</span><span class="chip c">Aceptada</span></span>
+          <p class="sw"><span class="a">Carlos Ruiz · mañana 9:30</span><span class="b">Carlos Ruiz: «Ese día estoy en notaría toda la mañana»</span><span class="c">Reasignada a Lucía Fernández · mañana 9:30</span></p></div>
+        <div class="row"><strong>Enseñar el ático de Goya 14</strong><span class="chip">Aceptada</span><p>Guadalupe Martínez · hoy 18:00</p></div>
+        <div class="row"><strong>Pedir la nota simple de Alcalá 120</strong><span class="chip bad">Atrasada</span><p>Lucía Fernández · ayer 19:00</p></div>
+        <div class="modal">
+          <h3>Revisa antes de enviar</h3>
+          <div class="f"><b>Qué</b><em>Visita al local de Hortaleza</em></div>
+          <div class="f"><b>Para quién</b><em>Carlos Ruiz</em></div>
+          <div class="f"><b>Cuándo</b><em>Mañana · 9:30</em></div>
+          <div class="f"><b>Cliente</b><em>Inversores Alba</em></div>
+          <span class="btn">Confirmar y enviar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="agente" style="background:var(--dev)">
+  <div class="wrap sec flip">
+    <div class="txt">
+      <h2>El agente sabe qué toca, y cuenta cómo fue</h2>
+      <p class="lead">Todo en el móvil: acepta o rechaza con un motivo, recibe recordatorios y, al salir de la visita, deja el resultado.</p>
+      <ol class="cap" data-for="a">
+        <li><button type="button"><span><strong>Le llega la tarea</strong>Con cliente, inmueble y hora.</span></button></li>
+        <li><button type="button"><span><strong>La acepta</strong>El responsable lo ve al momento.</span></button></li>
+        <li><button type="button"><span><strong>Recordatorio antes de la hora</strong><span class="soon">Próximamente</span></span></button></li>
+        <li><button type="button"><span><strong>Informe de la visita por voz</strong>Hoy, por escrito. <span class="soon">Por voz: próximamente</span></span></button></li>
+        <li><button type="button"><span><strong>Hecha, con su resultado</strong>Y el siguiente paso ya apuntado.</span></button></li>
+      </ol>
+    </div>
+    <div class="dev phone" id="a">
+      <div class="top3"><span>11:58</span><span>Guadalupe · agente</span></div>
+      <div class="scr">
+        <div class="ban ban1"><strong>Nueva tarea de Javier</strong>Enseñar el ático de Goya 14 · hoy 18:00</div>
+        <div class="ban ban2" style="--c:var(--warn)"><strong>En una hora</strong>Goya 14, ático · familia Ortega · 18:00</div>
+        <div class="spacer"></div>
+        <p class="t">Mis tareas</p>
+        <div class="row"><strong>Enseñar el ático de Goya 14 a la familia Ortega</strong>
+          <span class="sw"><span class="chip warn a">Pendiente de aceptar</span><span class="chip b">Aceptada</span><span class="chip c">Hecha</span></span>
+          <p>Visita · hoy 18:00 · Goya 14, ático</p>
+          <div class="acts"><span class="btn">Aceptar</span> <span class="btn ghost">Rechazar</span></div>
+          <div class="vr"><div class="recs" style="margin:8px 0 0"><span class="dot"></span><span>0:08</span><div class="wave"></div></div>
+            <div class="res">«Les ha encantado. Quieren volver el sábado con su hija y preguntan por el trastero.»</div></div>
+        </div>
+        <div class="row fu"><strong>Segunda visita a Goya 14 con la familia Ortega</strong><span class="chip warn">Propuesta</span><p>Sábado · sale del informe, el responsable la confirma</p></div>
+        <div class="row"><strong>Llamar al Sr. Pérez por la oferta</strong><span class="chip">Aceptada</span><p>Llamada · mañana 10:00</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="avisos">
+  <div class="wrap">
+    <h2>Avisos para cada uno, sin perseguir a nadie</h2>
+    <p class="lead">La agente recibe lo suyo; el responsable, solo lo que necesita su atención. Hoy en la aplicación; los recordatorios, el correo y Telegram llegan en las próximas fases.</p>
+    <div class="feeds" id="n">
+      <div class="feed"><h3>Para la agente</h3><div id="fa"></div></div>
+      <div class="feed"><h3>Para el responsable y la dirección</h3><div id="fm"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="paneles">
+  <div class="wrap" id="s">
+    <h2>Los números que antes nadie tenía</h2>
+    <p class="lead">Cumplimiento por oficina y por persona, atrasos en tiempo real y la evolución semana a semana, sin pedir un informe a nadie.</p>
+    <div class="kpis">
+      <div class="kpi"><span>Tareas este mes</span><b data-n="1284">0</b></div>
+      <div class="kpi"><span>Cumplimiento red</span><b data-n="81" data-u=" %">0</b></div>
+      <div class="kpi bad"><span>Atrasadas ahora</span><b data-n="23">0</b></div>
+      <div class="kpi"><span>Notas de voz</span><b data-n="412">0</b></div>
+    </div>
+    <div class="charts">
+      <div><h3>Cumplimiento por oficina, 28 días</h3><div class="bars" id="bars"></div></div>
+      <div><h3>Cumplimiento de la red por semana <span class="soon">Próximamente</span></h3><div class="fig" id="trend"></div></div>
+    </div>
+    <ol class="cap" data-for="s" style="max-width:720px">
+      <li><button type="button"><span><strong>Resumen de la red</strong>Lo primero que ve la dirección.</span></button></li>
+      <li><button type="button"><span><strong>Cada oficina, comparada</strong>La que se queda atrás salta a la vista.</span></button></li>
+      <li><button type="button"><span><strong>La tendencia</strong>Si el equipo mejora o se relaja.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="jerarquia">
+  <div class="wrap sec">
+    <div class="txt">
+      <h2>Cada uno ve su rama, y nada más</h2>
+      <p class="lead">Los permisos siguen el organigrama. La dirección ve toda la red; cada responsable, su oficina; cada agente, sus tareas. Mover una oficina de región mueve sus permisos con ella.</p>
+      <ol class="cap" data-for="v">
+        <li><button type="button"><span><strong>Agente</strong>Sus tareas y sus avisos.</span></button></li>
+        <li><button type="button"><span><strong>Responsable de oficina</strong>Su equipo, sus números y lo atrasado.</span></button></li>
+        <li><button type="button"><span><strong>Dirección</strong>Toda la red, oficina por oficina.</span></button></li>
+      </ol>
+    </div>
+    <div>
+      <div class="org" id="v"></div>
+      <p class="sees" id="sees"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="funciones" style="background:var(--dev)">
+  <div class="wrap">
+    <h2>Qué hay hoy y qué viene</h2>
+    <div class="feat">
+      <div><h3>En el piloto</h3><ul>
+        <li><strong>Tareas por voz con confirmación</strong><span>Nada se envía sin que el responsable revise la tarjeta.</span></li>
+        <li><strong>Nombres, apodos y fechas bien entendidos</strong><span>«Lupita», «pasado mañana», «el jueves por la tarde».</span></li>
+        <li><strong>Aceptar, rechazar con motivo, cerrar con resultado</strong><span>Cada cambio queda registrado.</span></li>
+        <li><strong>Reasignar y cancelar</strong><span>Desde el panel del equipo.</span></li>
+        <li><strong>Paneles por rol</strong><span>Mis tareas, Mi equipo, Red.</span></li>
+        <li><strong>Organigrama e invitaciones</strong><span>Red, regiones, oficinas y equipos; entrada sin contraseña.</span></li>
+        <li><strong>Permisos por rama</strong><span>Cada uno ve lo suyo, comprobado en la base de datos.</span></li>
+      </ul></div>
+      <div><h3>En camino</h3><ul>
+        <li><strong>Recordatorios y avisos de atraso</strong><span>Al agente antes de la hora; al responsable si se pasa.</span></li>
+        <li><strong>Resúmenes diarios y semanales por correo</strong><span>Para responsables y dirección.</span></li>
+        <li><strong>Informe de visita por voz</strong><span>Con la siguiente tarea propuesta.</span></li>
+        <li><strong>Evolución semanal y ranking de atrasos</strong><span>En el panel de la red.</span></li>
+        <li><strong>Calendario personal</strong><span>Las tareas en Google o Outlook.</span></li>
+        <li><strong>Bot y Mini App de Telegram</strong><span>Fase 2: dictar y responder sin abrir la web.</span></li>
+        <li><strong>Importar clientes e inmuebles</strong><span>Desde una hoja de cálculo.</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2>Míralo en detalle</h2>
+    <div class="links"><a href="/demo/voz-a-tarea/">De la voz a la tarea</a><a href="/demo/seguimiento/">El día de una tarea</a><a href="/demo/">Pedir una demostración</a><a href="/">Equipo Tareas</a></div>
+  </div>
+</footer>
+
+<script>
+{
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  // The sample agency, drawn twice: in the header and in "who sees what".
+  const ORG = { name: 'Inmobiliaria Sol', kind: 'Dirección · Marta Gómez', stat: 70, offices: [
+    { cls: 'centro', name: 'Madrid Centro', mgr: ['jav', 'JO', 'Javier Ortega'], stat: 71, agents: [['luc', 'LF', 'Lucía Fernández'], ['gua', 'GM', 'Guadalupe Martínez'], ['car', 'CR', 'Carlos Ruiz']] },
+    { cls: 'norte', name: 'Madrid Norte', mgr: ['ele', 'ER', 'Elena Ruiz'], stat: 68, agents: [['and', 'AM', 'Andrés Molina'], ['sof', 'SH', 'Sofía Herrera'], ['cna', 'CN', 'Carlos Navarro']] },
+  ] };
+  const person = ([c, ini, n], mgr) => `<span class="p ${c}${mgr ? ' mgr' : ''}"><i>${esc(ini)}</i>${esc(n)}<span class="bd mic">Dictando…</span><span class="bd new">Nueva tarea</span><span class="bd ok">Hecha ✓</span></span>`;
+  const orgHtml = () => `<div class="hd top"><span class="nm">${ORG.name}</span><span class="kind">${ORG.kind}</span><span class="stat"><b data-k="red">${ORG.stat} %</b><small>cumplimiento red</small></span></div>
+    <div class="offices">${ORG.offices.map(o => `<div class="office ${o.cls}"><div class="hd"><span class="nm">${o.name}</span>${person(o.mgr, true)}<span class="stat"><b data-k="${o.cls}">${o.stat} %</b><small>cumplimiento</small></span></div><div class="agents">${o.agents.map(a => person(a)).join('')}</div></div>`).join('')}</div>`;
+  $('h').innerHTML = orgHtml();
+  $('v').innerHTML = orgHtml();
+
+  const waves = [.4, .9, .6, 1, .5, .8, .3, .7, .95, .45, .75, .6];
+  document.querySelectorAll('.wave').forEach(w => { w.innerHTML = waves.map((h, i) => `<i style="--i:${i};--h:${h}"></i>`).join(''); });
+
+  // A scene steps through numbered states; captions follow and can be clicked.
+  const scenes = [];
+  function scene(el, caps, durs, onStep, cumulative = true) {
+    let n = 0, t = null, on = false;
+    const items = [...caps.querySelectorAll('li')];
+    const set = k => {
+      n = k;
+      for (let i = 1; i <= durs.length; i++) el.classList.toggle('s' + i, cumulative ? i <= k : i === k);
+      el.dataset.s = k;
+      items.forEach((li, i) => li.classList.toggle('on', i + 1 === k));
+      onStep && onStep(k);
+    };
+    const run = () => { clearTimeout(t); if (!on || reduced) return; t = setTimeout(() => { set(n >= durs.length ? 1 : n + 1); run(); }, durs.at(n - 1)); };
+    items.forEach((li, i) => li.querySelector('button').addEventListener('click', () => { set(i + 1); run(); }));
+    set(reduced ? durs.length : 1);
+    const s = { el, start() { on = true; run(); }, stop() { on = false; clearTimeout(t); } };
+    scenes.push(s);
+    return s;
+  }
+
+  // Header: the task goes down, the numbers come up.
+  const bump = (root, up) => {
+    root.querySelector('[data-k="centro"]').textContent = (up ? 75 : 71) + ' %';
+    root.querySelector('[data-k="red"]').textContent = (up ? 72 : 70) + ' %';
+  };
+  scene($('h'), $('hcap'), [2600, 2600, 2400, 3400], k => bump($('h'), k === 4));
+  scene($('m'), document.querySelector('[data-for="m"]'), [2800, 3200, 2600, 3200, 3200]);
+  scene($('a'), document.querySelector('[data-for="a"]'), [2800, 2400, 2800, 3600, 3600]);
+
+  const SEES = ['Guadalupe ve sus tareas, sus avisos y nada de sus compañeros.', 'Javier ve a su equipo de Madrid Centro: tareas, atrasos y cumplimiento. Madrid Norte no aparece.', 'Marta ve toda la red y compara las oficinas.'];
+  scene($('v'), document.querySelector('[data-for="v"]'), [3200, 3200, 3600], k => { $('sees').textContent = SEES.at(k - 1); }, false);
+
+  // Statistics: figures count up, bars grow, the trend draws itself.
+  const OFF = [['Barcelona Eixample', 88], ['Madrid Centro', 84], ['Madrid Norte', 76], ['Valencia Ruzafa', 64]];
+  $('bars').innerHTML = OFF.map(([n, v]) => `<div class="bar${v < 70 ? ' lo' : ''}"><span>${n}</span><div class="tr"><div class="fl" data-w="${v}"></div></div><b>${v} %</b></div>`).join('');
+  const WEEKS = [62, 64, 63, 68, 71, 73, 77, 81];
+  const trend = $('trend');
+  const drawTrend = () => {
+    const W = trend.clientWidth, H = trend.clientHeight, l = 34, r = 44, tp = 14, b = 26;
+    const x = i => l + (i / (WEEKS.length - 1)) * (W - l - r), y = v => tp + (1 - (v - 50) / 50) * (H - tp - b);
+    const grid = [50, 75, 100].map(v => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".18"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+    const pts = WEEKS.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    const labels = W < 420 ? [0, WEEKS.length - 1] : WEEKS.map((_, i) => i);
+    trend.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="color:var(--on)">${grid}${labels.map(i => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">S${i + 1}</text>`).join('')}<polyline class="ln" pathLength="1" points="${pts}"/><text class="end" x="${x(WEEKS.length - 1) + 8}" y="${y(WEEKS.at(-1)) + 5}">${WEEKS.at(-1)} %</text></svg>`;
+  };
+  const trendObs = new ResizeObserver(drawTrend);
+  trendObs.observe(trend);
+  const countUp = () => document.querySelectorAll('.kpi b').forEach(b => {
+    const to = +b.dataset.n, u = b.dataset.u || '', t0 = performance.now();
+    const f = now => { const p = reduced ? 1 : Math.min((now - t0) / 1200, 1); b.textContent = String(Math.round(to * (1 - (1 - p) ** 3))).replace(/\B(?=(\d{3})+$)/g, '.') + u; if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+  scene($('s'), document.querySelector('[data-for="s"]'), [2600, 2800, 4200], k => {
+    if (k === 1) countUp();
+    document.querySelectorAll('.fl').forEach(f => { f.style.width = k >= 2 ? f.dataset.w + '%' : '0'; });
+  });
+
+  // Notifications: a new one arrives in turn on each side.
+  const NA = [
+    ['var(--brand)', 'Nueva tarea de Javier', 'Enseñar el ático de Goya 14 · hoy 18:00', 'En la app'],
+    ['var(--warn)', 'En una hora', 'Goya 14, ático · familia Ortega', 'En la app · próximamente'],
+    ['var(--brand)', 'Reasignada a ti', 'Visita al local de Hortaleza · mañana 9:30', 'En la app'],
+    ['var(--warn)', 'Tienes una tarea sin aceptar', 'Llamar al Sr. Pérez · 17:30', 'Correo · próximamente'],
+    ['var(--brand)', 'Tu día de mañana', '3 visitas y 2 llamadas', 'Telegram · fase 2'],
+  ];
+  const NM = [
+    ['var(--bad)', 'Carlos rechazó una tarea', '«Ese día estoy en notaría»', 'En la app'],
+    ['var(--brand)', 'Guadalupe cerró una visita', '«Les ha encantado; vuelven el sábado»', 'En la app'],
+    ['var(--bad)', 'Tarea atrasada', 'Lucía · nota simple de Alcalá 120', 'En la app · aviso próximamente'],
+    ['var(--brand)', 'Resumen del día · Madrid Centro', '12 hechas · 2 atrasadas · 1 rechazada', 'Correo · próximamente'],
+    ['var(--warn)', 'Resumen semanal de la red', 'Valencia Ruzafa baja al 64 %', 'Correo · próximamente'],
+  ];
+  const card = ([c, t, b, ch]) => `<div class="n" style="--c:${c}"><strong>${esc(t)}</strong>${esc(b)}<div class="ch">${esc(ch)}</div></div>`;
+  let ia = 0, im = 0, nt = null, non = false;
+  const push = (box, list, i) => { box.insertAdjacentHTML('afterbegin', card(list.at(i % list.length))); while (box.children.length > 4) box.lastElementChild.remove(); };
+  for (let i = 0; i < 3; i++) { push($('fa'), NA, ia++); push($('fm'), NM, im++); }
+  const tickN = () => { if (!non || reduced) return; nt = setTimeout(() => { (ia + im) % 2 ? push($('fm'), NM, im++) : push($('fa'), NA, ia++); tickN(); }, 1700); };
+  scenes.push({ el: $('n'), start() { non = true; clearTimeout(nt); tickN(); }, stop() { non = false; clearTimeout(nt); } });
+
+  // Only the scenes on screen move.
+  const seen = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(x => x.el === e.target); e.isIntersecting ? s.start() : s.stop(); }), { threshold: .25 });
+  scenes.forEach(s => seen.observe(s.el));
+}
+</script>
+</body>
+</html>
