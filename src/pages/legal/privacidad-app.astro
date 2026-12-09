@@ -1,0 +1,67 @@
+---
+import Legal from '../../components/Legal.astro';
+import { SITE, u } from '../../lib/site';
+const APP = 'Taskera';
+---
+<Legal title={`Privacidad de la app ${APP}`} lead={`Qué datos usan las apps ${APP} para iPhone y Android, el servicio web y el bot de Telegram, para qué y con quién.`}>
+  <p><em>Última actualización: [PENDIENTE: fecha de publicación].</em></p>
+
+  <h2>1. Quién es quién</h2>
+  <p>{APP} es un servicio para equipos inmobiliarios: un responsable asigna tareas (también dictándolas con la voz) y cada agente las acepta, rechaza o cierra. Lo presta {SITE.company}, [PENDIENTE: domicilio y número de registro], contacto <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <ul>
+    <li><strong>Tu agencia</strong> (la empresa que te ha invitado) decide qué tareas se registran y quién las ve: es la <strong>responsable del tratamiento</strong> de esos datos.</li>
+    <li><strong>{SITE.company}</strong> trata los datos por cuenta de tu agencia, según un contrato de encargo del tratamiento: es el <strong>encargado del tratamiento</strong>. Para los datos de tu cuenta que necesitamos para dar acceso y seguridad, actuamos [PENDIENTE: confirmar con asesoría jurídica si como responsables o encargados].</li>
+  </ul>
+  <p>Solo se puede entrar con una invitación de una agencia cliente. La app también tiene un <strong>modo demostración</strong> con datos inventados que funciona sin cuenta: en ese modo nada sale del teléfono.</p>
+
+  <h2>2. Qué datos tratamos</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Datos</th><th>Para qué</th><th>Cuánto tiempo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cuenta:</strong> correo de trabajo, nombre, agencia, oficina y rol</td><td>Darte acceso con un código por correo y mostrarte lo que te corresponde</td><td>Mientras tu agencia te mantenga en el servicio, o hasta que pidas eliminar la cuenta</td></tr>
+        <tr><td><strong>Tareas:</strong> título, tipo, fecha, notas, motivo de rechazo, resultado e historial de cambios</td><td>El funcionamiento del servicio</td><td>Mientras tu agencia sea cliente; después, según el contrato con ella</td></tr>
+        <tr><td><strong>Notas de voz</strong> (solo responsables): el audio que grabas y su transcripción</td><td>Convertir lo que dictas en una propuesta de tarea que tú revisas y confirmas</td><td>Audio: 30 días, después se borra automáticamente. Transcripción: con la tarea</td></tr>
+        <tr><td><strong>Telegram</strong> (si lo conectas): identificador del chat y nombre de usuario</td><td>Enviarte avisos y recibir tus respuestas con botones o notas de voz</td><td>Hasta que lo desconectes en Ajustes</td></tr>
+        <tr><td><strong>Datos técnicos:</strong> dirección IP, tipo de dispositivo, registros de errores</td><td>Seguridad y resolución de fallos</td><td>[PENDIENTE: plazo de los registros, p. ej. 30 días]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>La app usa el <strong>micrófono</strong> solo mientras pulsas el botón de grabar. No accede a tus contactos, fotos ni ubicación. Tu sesión se guarda cifrada en el propio teléfono (Llavero en iPhone, almacenamiento privado de la app en Android).</p>
+  <p><strong>No</strong> hay publicidad, <strong>no</strong> hay seguimiento entre apps ni webs, <strong>no</strong> hay analítica de terceros en las apps y <strong>no</strong> vendemos datos. Nosotros <strong>no</strong> usamos tus notas de voz ni tus tareas para entrenar modelos de inteligencia artificial: Anthropic no entrena con los datos que recibe por su API y en Deepgram tenemos desactivada la mejora de modelos con nuestro audio. [PENDIENTE: confirmar las condiciones de ElevenLabs si es el proveedor elegido.]</p>
+
+  <h2>3. Inteligencia artificial</h2>
+  <p>Cuando un responsable dicta una tarea, el audio se transcribe con un servicio de voz a texto y la transcripción se envía a un modelo de lenguaje que propone la tarea (quién, qué, cuándo). <strong>Nada llega a un agente hasta que el responsable revisa y confirma la propuesta.</strong> El audio nunca se envía al modelo de lenguaje, solo el texto.</p>
+
+  <h2>4. Proveedores (subencargados)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Proveedor</th><th>Servicio</th><th>Ubicación</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Supabase</strong></td><td>Base de datos, inicio de sesión y almacenamiento del audio</td><td>UE (Fráncfort)</td></tr>
+        <tr><td><strong>Vercel</strong></td><td>Servidores de la app y de la web</td><td>UE (Fráncfort) para el servicio; red global para la web</td></tr>
+        <tr><td><strong>Anthropic</strong> (Claude)</td><td>Propuesta de tarea a partir de la transcripción</td><td>EE. UU.</td></tr>
+        <tr><td><strong>Deepgram</strong> o <strong>ElevenLabs</strong> [PENDIENTE: indicar el elegido]</td><td>Transcripción del audio</td><td>EE. UU. [o UE, según el plan contratado]</td></tr>
+        <tr><td><strong>Resend</strong></td><td>Correos con el código de acceso</td><td>EE. UU.</td></tr>
+        <tr><td><strong>Telegram</strong></td><td>Solo si conectas tu cuenta: mensajes del bot</td><td>Según la política de Telegram</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Para las transferencias fuera del Espacio Económico Europeo nos apoyamos en el Marco de Privacidad de Datos UE-EE. UU. cuando el proveedor está certificado y, si no, en cláusulas contractuales tipo. [PENDIENTE: verificar la garantía de cada proveedor y firmar sus acuerdos de tratamiento de datos.]</p>
+
+  <h2>5. Seguridad</h2>
+  <p>Todas las comunicaciones van cifradas (HTTPS). Cada persona solo ve lo que le corresponde por su rol y su oficina; esta regla la aplica la propia base de datos. El audio se guarda en un almacenamiento privado.</p>
+
+  <h2>6. Eliminar tu cuenta</h2>
+  <p>Desde la app (<strong>Ajustes → Eliminar mi cuenta</strong>), desde la web (<strong>Ajustes → Tu cuenta</strong>) o escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Detalles en <a href={u('/eliminar-cuenta/')}>Eliminar tu cuenta</a>.</p>
+
+  <h2>7. Tus derechos</h2>
+  <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad. Como tu agencia es la responsable de los datos de las tareas, le trasladaremos tu solicitud cuando corresponda. Escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. También puedes reclamar ante la autoridad de protección de datos de tu país (en España, la AEPD).</p>
+
+  <h2>8. Menores</h2>
+  <p>{APP} es una herramienta de trabajo para profesionales y no está dirigida a menores de 18 años.</p>
+
+  <h2>9. Cambios</h2>
+  <p>Si cambiamos esta política, actualizaremos la fecha de arriba y, si el cambio es importante, lo avisaremos en la app.</p>
+  <p class="small muted">Para este sitio web (formulario de contacto, cookies) rige la <a href={u('/legal/privacidad/')}>política de privacidad del sitio</a>.</p>
+</Legal>

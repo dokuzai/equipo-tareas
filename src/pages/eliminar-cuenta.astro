@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE, u } from '../lib/site';
+const APP = 'Taskera';
+const subject = encodeURIComponent(`Eliminar mi cuenta de ${APP}`);
+---
+<Base title={`Eliminar tu cuenta de ${APP}`} description={`Cómo pedir que eliminemos tu cuenta de ${APP} y qué datos se borran.`}>
+  <PageHead kicker="Cuenta" title={`Eliminar tu cuenta de ${APP}`} lead={`${APP} es una app de ${SITE.company}. Puedes pedir que eliminemos tu cuenta en cualquier momento.`} />
+  <section class="sec"><div class="wrap narrow prose">
+    <h2>Cómo pedirlo</h2>
+    <ol>
+      <li><strong>En la app</strong> (iPhone o Android): <strong>Ajustes → Eliminar mi cuenta</strong> y confirma.</li>
+      <li><strong>En la web</strong>: entra, ve a <strong>Ajustes → Tu cuenta</strong>, marca la casilla y pulsa «Solicitar la eliminación».</li>
+      <li><strong>Por correo</strong>: escribe a <a href={`mailto:${SITE.email}?subject=${subject}`}>{SITE.email}</a> desde el correo con el que entras en {APP}.</li>
+    </ol>
+    <p>La eliminamos en un <strong>plazo máximo de 30 días</strong> y te lo confirmamos por correo.</p>
+    <h2>Qué se borra</h2>
+    <ul>
+      <li>Tu perfil: correo, nombre y pertenencia a la agencia.</li>
+      <li>Tus notas de voz (audio y transcripción) que aún se conserven.</li>
+      <li>La conexión con Telegram.</li>
+    </ul>
+    <h2>Qué se conserva</h2>
+    <p>Las tareas que tu agencia te asignó o que tú creaste siguen en el historial de la agencia, <strong>sin tu nombre</strong>, porque son registros de trabajo de la empresa. Si quieres que también se borren, pídeselo a tu agencia o escríbenos y se lo trasladamos.</p>
+    <p class="small muted">Más información en la <a href={u('/legal/privacidad-app/')}>política de privacidad de la app</a>.</p>
+  </div></section>
+</Base>

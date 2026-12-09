@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE, u } from '../lib/site';
+const APP = 'Taskera';
+---
+<Base title={`Ayuda de ${APP}`} description={`Cómo entrar, usar y resolver problemas con ${APP}.`}>
+  <PageHead kicker="Ayuda" title={`Ayuda de ${APP}`} lead="Lo esencial para empezar. Si algo no funciona, escríbenos." />
+  <section class="sec"><div class="wrap narrow prose">
+    <h2>Entrar</h2>
+    <p>Necesitas una invitación de tu agencia. Escribe tu correo de trabajo en la app: te llega un correo con un <strong>código de 6 cifras</strong> (y un enlace). Escribe el código en la app. Caduca en una hora.</p>
+    <p>¿No te llega? Revisa la carpeta de spam y que el correo sea el mismo con el que te invitaron. Si sigue sin llegar, pide a tu responsable que te vuelva a invitar.</p>
+    <h2>Probar sin cuenta</h2>
+    <p>En la pantalla de inicio pulsa <strong>«Probar la demo»</strong> y elige una persona de ejemplo (agente, responsable o dirección). Los datos son inventados y nada sale del teléfono.</p>
+    <h2>Dictar una tarea (responsables)</h2>
+    <p>Pulsa <strong>«Dictar una tarea»</strong>, di quién, qué y cuándo («Que Lupita enseñe mañana a las once el ático de Goya 14»), revisa la tarjeta y pulsa <strong>«Confirmar y enviar»</strong>. Hasta que confirmas, no se envía nada.</p>
+    <h2>Avisos</h2>
+    <p>Por ahora los avisos llegan por Telegram: en la web, <strong>Ajustes → Conectar Telegram</strong>. Los avisos en el móvil llegarán en una próxima versión.</p>
+    <h2>Eliminar tu cuenta</h2>
+    <p>En la app, <strong>Ajustes → Eliminar mi cuenta</strong>. Detalles en <a href={u('/eliminar-cuenta/')}>Eliminar tu cuenta</a>.</p>
+    <h2>Contacto</h2>
+    <p><a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Ayuda ${APP}`)}`}>{SITE.email}</a>. Respondemos en días laborables.</p>
+    <p class="small muted"><a href={u('/legal/privacidad-app/')}>Privacidad de la app</a></p>
+  </div></section>
+</Base>
