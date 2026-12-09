@@ -63,7 +63,7 @@ export const PAGES: PageInfo[] = [
   { path: '/legal/privacidad/', title: 'Política de privacidad (borrador)', desc: 'Borrador de política de privacidad. Requiere revisión jurídica.', legal: true },
   { path: '/legal/cookies/', title: 'Política de cookies (borrador)', desc: 'Borrador de política de cookies. Requiere revisión jurídica.', legal: true },
   { path: '/legal/terminos/', title: 'Términos y condiciones (borrador)', desc: 'Borrador de términos y condiciones. Requiere revisión jurídica.', legal: true },
-  { path: '/legal/privacidad-app/', title: 'Privacidad de la app Taskera (borrador)', desc: 'Qué datos usan las apps Taskera para iPhone y Android, para qué y con quién. Requiere revisión jurídica.', legal: true },
-  { path: '/ayuda/', title: 'Ayuda de Taskera', desc: 'Cómo entrar, probar la demo, dictar tareas y eliminar tu cuenta en Taskera.' },
-  { path: '/eliminar-cuenta/', title: 'Eliminar tu cuenta de Taskera', desc: 'Cómo pedir que eliminemos tu cuenta de Taskera y qué datos se borran.' },
+  { path: '/legal/privacidad-app/', title: 'Privacidad de la app Taskato (borrador)', desc: 'Qué datos usan las apps Taskato para iPhone y Android, para qué y con quién. Requiere revisión jurídica.', legal: true },
+  { path: '/ayuda/', title: 'Ayuda de Taskato', desc: 'Cómo entrar, probar la demo, dictar tareas y eliminar tu cuenta en Taskato.' },
+  { path: '/eliminar-cuenta/', title: 'Eliminar tu cuenta de Taskato', desc: 'Cómo pedir que eliminemos tu cuenta de Taskato y qué datos se borran.' },
 ];
