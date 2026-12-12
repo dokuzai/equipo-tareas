@@ -4,10 +4,11 @@ interface Props { title?: string; text?: string }
 const { title = '¿Quieres verlo con tu red?', text = 'Cuéntanos cómo trabajáis y te enseñamos una demostración con vuestra estructura de niveles. Estamos construyendo el producto y abriendo una lista de espera.' } = Astro.props;
 ---
 <section class="cta-band">
-  <div class="wrap center">
+  <div class="wrap">
+    <div class="num"><span>Siguiente paso</span><span>Demo</span></div>
     <h2>{title}</h2>
     <p class="lead">{text}</p>
-    <div class="btn-row center-row">
+    <div class="btn-row">
       <a class="btn btn-primary" href={u('/demo/#formulario')}>Solicitar demo</a>
       <a class="btn btn-ghost-light" href={mailto(undefined, DEMO_BODY)}>Escribir por correo</a>
     </div>

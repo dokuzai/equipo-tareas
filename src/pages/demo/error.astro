@@ -4,10 +4,11 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { u, SITE, mailto, DEMO_BODY } from '../../lib/site';
 ---
-<Base noindex>
+<Base title="Solicitud no enviada" noindex>
   <PageHead kicker="Solicitud no enviada" title="No hemos podido enviar tu solicitud" lead="Puede que falte un dato obligatorio (nombre, correo, país y la aceptación de la política de privacidad), que hayas enviado varias solicitudes seguidas o que haya un problema temporal." />
-  <section class="sec"><div class="wrap center">
-    <div class="btn-row center-row">
+  <section class="sec slim"><div class="wrap">
+    <div class="num"><span>01 · Qué puedes hacer</span><span>→</span></div>
+    <div class="btn-row">
       <a class="btn btn-primary" href={u('/demo/')}>Volver al formulario</a>
       <a class="btn btn-ghost" href={mailto(undefined, DEMO_BODY)}>Escribir a {SITE.email}</a>
     </div>

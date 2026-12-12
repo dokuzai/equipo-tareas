@@ -11,6 +11,16 @@ interface Props { title?: string; description?: string; noindex?: boolean; image
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 const info = PAGES.find((p) => p.path === path);
 const { title = info?.title ?? SITE.name, description = info?.desc ?? '', noindex = false, image = 'og-image.jpg', jsonld = [] } = Astro.props;
+// Each section of the site has its own full colour (see :root[data-tone] in global.css).
+const TONES: [string, string, string][] = [
+  ['/producto/', 'azul', '#0B2FA6'], ['/integraciones/', 'azul', '#0B2FA6'],
+  ['/como-funciona/', 'verde', '#0E5A3A'], ['/seguridad/', 'verde', '#0E5A3A'],
+  ['/soluciones/', 'burdeos', '#5E0A34'],
+  ['/precios/', 'amarillo', '#F5B800'],
+  ['/faq/', 'papel', '#ECE6D9'], ['/ayuda/', 'papel', '#ECE6D9'], ['/sobre-nosotros/', 'papel', '#ECE6D9'],
+  ['/legal/', 'papel', '#ECE6D9'], ['/eliminar-cuenta/', 'papel', '#ECE6D9'],
+];
+const [, tone, toneColor] = TONES.find(([prefix]) => path.startsWith(prefix)) ?? ['', undefined, '#F0391C'];
 const fullTitle = path === '/' ? title : `${title} · ${SITE.name}`;
 const origin = SITE.origin.replace(/\/$/, '');
 const canonical = `${origin}${Astro.url.pathname}`;
@@ -23,13 +33,13 @@ const ld = [
 ];
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" data-tone={tone}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F0391C" />
+    <meta name="theme-color" content={toneColor} data-day={toneColor} />
     {/* Night shift: applied before paint so the page never flashes red at night. */}
     <script is:inline>try{if(localStorage.getItem('taskato-mode')==='noche')document.documentElement.dataset.mode='noche'}catch(e){}</script>
     {noindex && <meta name="robots" content="noindex" />}
@@ -89,7 +99,7 @@ const ld = [
           var on = root.dataset.mode === 'noche';
           if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
           if (st) st.textContent = on ? 'Sí' : 'No';
-          if (meta) meta.setAttribute('content', on ? '#050505' : '#F0391C');
+          if (meta) meta.setAttribute('content', on ? '#050505' : meta.getAttribute('data-day'));
         }
         show();
         if (sw) sw.addEventListener('click', function () {

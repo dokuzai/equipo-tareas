@@ -4,11 +4,12 @@ import { u } from '../lib/site';
 ---
 <Base title="Página no encontrada" description="La página que buscas no existe." noindex>
   <section class="sec wide"><div class="wrap error-page">
+    <div class="num"><span>Error · 404</span><span>Página no encontrada</span></div>
     <div>
       <div class="big404">404</div>
-      <h1 style="font-size:2rem">Esta página no existe</h1>
+      <h1>Esta página no existe</h1>
       <p class="lead">Puede que el enlace esté roto o que la página se haya movido.</p>
-      <div class="btn-row center-row">
+      <div class="btn-row">
         <a class="btn btn-primary" href={u('/')}>Volver al inicio</a>
         <a class="btn btn-ghost" href={u('/producto/')}>Ver el producto</a>
       </div>
