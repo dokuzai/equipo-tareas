@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/martian-mono/index.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -27,7 +29,9 @@ const ld = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0e1621" />
+    <meta name="theme-color" content="#F0391C" />
+    {/* Night shift: applied before paint so the page never flashes red at night. */}
+    <script is:inline>try{if(localStorage.getItem('taskato-mode')==='noche')document.documentElement.dataset.mode='noche'}catch(e){}</script>
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={img('favicon.png')} />
@@ -64,6 +68,22 @@ const ld = [
         });
         n.addEventListener('click', function (e) { if (e.target.closest('a')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+      })();
+      (function () {
+        var root = document.documentElement, sw = document.querySelector('[data-ns]'), st = document.querySelector('[data-ns-s]');
+        var meta = document.querySelector('meta[name=theme-color]');
+        function show() {
+          var on = root.dataset.mode === 'noche';
+          if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
+          if (st) st.textContent = on ? 'Sí' : 'No';
+          if (meta) meta.setAttribute('content', on ? '#050505' : '#F0391C');
+        }
+        show();
+        if (sw) sw.addEventListener('click', function () {
+          if (root.dataset.mode === 'noche') delete root.dataset.mode; else root.dataset.mode = 'noche';
+          try { localStorage.setItem('taskato-mode', root.dataset.mode || 'dia'); } catch (e) {}
+          show();
+        });
       })();
     </script>
   </body>
