@@ -10,6 +10,7 @@ import { u } from '../lib/site';
 
   <section class="sec slim">
     <div class="wrap">
+      <div class="num"><span>00 · Estado</span><span>Antes de empezar</span></div>
       <p class="notice"><strong>Estado:</strong> el producto está en desarrollo. Al final de esta página hay un simulador con datos inventados. Las funciones marcadas «fase posterior» no estarán en la primera versión.</p>
     </div>
   </section>
@@ -17,7 +18,7 @@ import { u } from '../lib/site';
   <section class="sec" id="voz">
     <div class="wrap split">
         <div>
-          <p class="kicker">Voz a tarea</p>
+          <div class="num"><span>01 · Voz a tarea</span><span>07</span></div>
           <h2>Habla como siempre. El bot hace el resto.</h2>
           <p>El manager graba una nota de voz en Telegram, o escribe, sin formularios ni apps nuevas. El sistema transcribe el audio y extrae lo que importa: qué hay que hacer, quién, para qué cliente o inmueble y cuándo.</p>
           <ul class="checks">
@@ -34,7 +35,7 @@ import { u } from '../lib/site';
   <section class="sec" id="asignacion">
     <div class="wrap split">
         <div>
-          <p class="kicker">Asignación por nombre</p>
+          <div class="num"><span>02 · Asignación por nombre</span><span>07</span></div>
           <h2>«Carlos, agenda una visita…»</h2>
           <p>El bot cruza el nombre con el organigrama de tu red. Si hay dos Carlos, pregunta cuál. Cada persona ve sus tareas; cada manager ve y asigna en su rama.</p>
           <ul class="checks">
@@ -50,7 +51,7 @@ import { u } from '../lib/site';
   <section class="sec" id="recordatorios">
     <div class="wrap split">
         <div>
-          <p class="kicker">Recordatorios</p>
+          <div class="num"><span>03 · Recordatorios</span><span>07</span></div>
           <h2>Agente y cliente, avisados a tiempo</h2>
           <p>El agente recibe la tarea en Telegram y en la Mini App, la acepta o propone otra hora, y recibe recordatorios antes de la cita. El cliente final recibe la confirmación por su canal habitual, sin instalar Telegram.</p>
           <ul class="checks">
@@ -66,7 +67,7 @@ import { u } from '../lib/site';
   <section class="sec" id="seguimiento">
     <div class="wrap split">
         <div>
-          <p class="kicker">Seguimiento post-visita</p>
+          <div class="num"><span>04 · Seguimiento post-visita</span><span>07</span></div>
           <h2>Después de la visita, el cierre del círculo</h2>
           <p>Cuando termina la cita, el bot pregunta al agente cómo fue. Responde con otro audio y el sistema registra el resultado, crea la siguiente tarea (por ejemplo, el seguimiento de una oferta) y envía un resumen al manager.</p>
           <ul class="checks">
@@ -81,7 +82,7 @@ import { u } from '../lib/site';
   <section class="sec" id="escalado">
     <div class="wrap split">
         <div>
-          <p class="kicker">Escalado por jerarquía</p>
+          <div class="num"><span>05 · Escalado por jerarquía</span><span>07</span></div>
           <h2>Si algo se atasca, sube solo</h2>
           <p>Cuando una tarea vence sin cerrarse, el aviso sube un nivel. El manager puede reasignar o recordar desde el propio mensaje.</p>
           <ul class="checks">
@@ -97,7 +98,7 @@ import { u } from '../lib/site';
   <section class="sec" id="panel">
     <div class="wrap split">
         <div>
-          <p class="kicker">Panel por nivel</p>
+          <div class="num"><span>06 · Panel por nivel</span><span>07</span></div>
           <h2>Cumplimiento y retrasos, a la vista</h2>
           <p>La Mini App muestra el porcentaje de cumplimiento, las tareas vencidas por nivel, por equipo y por agente, y un resumen diario o semanal para el manager.</p>
           <ul class="checks">
@@ -113,7 +114,7 @@ import { u } from '../lib/site';
   <section class="sec" id="calendario">
     <div class="wrap split">
         <div>
-          <p class="kicker">CRM y calendario</p>
+          <div class="num"><span>07 · CRM y calendario</span><span>07</span></div>
           <h2>Se coloca al lado de lo que ya usas</h2>
           <p>Taskato no sustituye a tu CRM. Cada tarea puede llevar el código del inmueble o del cliente, y las citas pueden aparecer en el calendario del agente.</p>
           <ul class="checks">
@@ -128,7 +129,7 @@ import { u } from '../lib/site';
 
   <section class="sec simp">
     <div class="wrap">
-      <div class="num"><span>Pruébalo</span><span>Voz a tarea, asignación, recordatorios, seguimiento y escalado</span></div>
+      <div class="num"><span>08 · Pruébalo</span><span>Voz a tarea, asignación, recordatorios, seguimiento y escalado</span></div>
       <Simulator id="sim-producto" />
     </div>
   </section>
