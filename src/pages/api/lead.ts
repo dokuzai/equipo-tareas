@@ -1,7 +1,7 @@
 // POST /api/lead/ — demo / waitlist form. Runs as a Vercel serverless function; every other page is static.
 // Environment (Vercel → Project → Settings → Environment Variables):
 //   RESEND_API_KEY     (secret, required)   Resend API key with "sending access"
-//   RESEND_FROM        (required)           verified sender, e.g. "Equipo Tareas <hola@dokuz.ai>"
+//   RESEND_FROM        (required)           verified sender, e.g. "Taskato <hola@dokuz.ai>"
 //   LEAD_NOTIFY_TO     (optional)           where submissions go; defaults to SITE.email
 //   RESEND_SEGMENT_ID  (optional)           Resend segment for the waitlist; contacts are created even without it
 import type { APIRoute } from 'astro';
