@@ -55,10 +55,10 @@ test('truncates long input and strips control characters', () => {
 test('emails escape HTML from user input', () => {
   const r = parseLead({ ...valid, name: 'Eve <script>alert(1)</script>', message: '<img src=x onerror=1>' }, NOW);
   assert.ok(r.ok);
-  const n = notifyEmail(r.lead, 'Equipo Tareas');
+  const n = notifyEmail(r.lead, 'Taskato');
   assert.ok(!n.html.includes('<script>') && !n.html.includes('<img'));
   assert.ok(n.html.includes('&lt;script&gt;'));
-  const c = confirmEmail(r.lead, 'Equipo Tareas', 'x@y.z');
+  const c = confirmEmail(r.lead, 'Taskato', 'x@y.z');
   assert.ok(!c.html.includes('<script>'));
 });
 

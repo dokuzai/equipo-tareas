@@ -26,13 +26,13 @@ const compare = [
 ---
 <Base>
   <PageHead kicker="Precios" title="Precios de lanzamiento orientativos" lead="Planes por equipo o por puesto. Son cifras indicativas para empezar la conversación; pueden cambiar antes del lanzamiento y no constituyen una oferta vinculante." />
-  <section class="sec">
+  <section class="sec wide">
     <div class="wrap">
       <Pricing />
       <p class="notice" style="margin-top:24px"><strong>Orientativo:</strong> el producto aún no está a la venta. Si te apuntas a la lista de espera no hay ningún compromiso de compra. Los impuestos (IVA u otros) dependerán del país y se confirmarán al lanzar.</p>
     </div>
   </section>
-  <section class="sec soft">
+  <section class="sec wide">
     <div class="wrap">
       <div class="sec-head"><h2>Complementos y alternativa por puesto</h2><p class="lead">Si prefieres pagar solo por las personas que usan el servicio.</p></div>
       <div class="tbl-wrap">
@@ -44,7 +44,7 @@ const compare = [
       <p class="muted small" style="margin-top:12px">Para más de 300 puestos: presupuesto a medida (desde unos €1.200 / $1.350 al mes, orientativo). La conexión con un CRM concreto puede presupuestarse aparte.</p>
     </div>
   </section>
-  <section class="sec">
+  <section class="sec wide">
     <div class="wrap">
       <div class="sec-head"><h2>Comparativa de planes</h2></div>
       <div class="tbl-wrap">
@@ -56,8 +56,8 @@ const compare = [
       <p class="muted small" style="margin-top:12px">La asignación de funciones por plan es una propuesta inicial y puede cambiar. Las funciones «previstas» llegarán en fases posteriores a la primera versión.</p>
     </div>
   </section>
-  <section class="sec soft">
-    <div class="wrap narrow">
+  <section class="sec flowp">
+    <div class="flow">
       <div class="sec-head"><h2>Preguntas sobre precios</h2></div>
       {FAQ.filter((f) => /cuesta|WhatsApp|piloto/.test(f.q)).map((f) => <details class="faq"><summary>{f.q}</summary><div class="ans"><p>{f.a}</p></div></details>)}
     </div>

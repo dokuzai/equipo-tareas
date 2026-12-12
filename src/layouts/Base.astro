@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/martian-mono/index.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -27,7 +29,9 @@ const ld = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0e1621" />
+    <meta name="theme-color" content="#F0391C" />
+    {/* Night shift: applied before paint so the page never flashes red at night. */}
+    <script is:inline>try{if(localStorage.getItem('taskato-mode')==='noche')document.documentElement.dataset.mode='noche'}catch(e){}</script>
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={img('favicon.png')} />
@@ -51,8 +55,21 @@ const ld = [
   <body>
     <a class="skip" href="#main">Saltar al contenido</a>
     <Header current={path} />
-    <main id="main"><slot /></main>
-    <Footer />
+    {/* The page reads sideways: every top-level block in <main> is a panel on one horizontal track. */}
+    <main id="main" class="track" tabindex="-1" aria-label="Contenido (se desplaza en horizontal)">
+      <slot />
+      <Footer />
+    </main>
+    <nav class="index-bar" aria-label="Recorrido de la página">
+      <span class="ib-copy">© {SITE.year} {SITE.company}</span>
+      <span class="ib-nav">
+        <button type="button" class="ib-btn" data-prev aria-label="Panel anterior">←</button>
+        <span class="ib-count" data-ib-count aria-live="polite">01 / 01</span>
+        <span class="ib-prog" aria-hidden="true"><i data-prog></i></span>
+        <button type="button" class="ib-btn" data-next aria-label="Panel siguiente">→</button>
+      </span>
+      <span class="ns"><span class="ns-l">Turno de noche</span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Turno de noche" data-ns><i></i></button><span class="ns-s" data-ns-s>No</span></span>
+    </nav>
     <CookieConsent />
     <script is:inline>
       (function () {
@@ -64,6 +81,103 @@ const ld = [
         });
         n.addEventListener('click', function (e) { if (e.target.closest('a')) { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { n.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+      })();
+      (function () {
+        var root = document.documentElement, sw = document.querySelector('[data-ns]'), st = document.querySelector('[data-ns-s]');
+        var meta = document.querySelector('meta[name=theme-color]');
+        function show() {
+          var on = root.dataset.mode === 'noche';
+          if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
+          if (st) st.textContent = on ? 'Sí' : 'No';
+          if (meta) meta.setAttribute('content', on ? '#050505' : '#F0391C');
+        }
+        show();
+        if (sw) sw.addEventListener('click', function () {
+          if (root.dataset.mode === 'noche') delete root.dataset.mode; else root.dataset.mode = 'noche';
+          try { localStorage.setItem('taskato-mode', root.dataset.mode || 'dia'); } catch (e) {}
+          show();
+        });
+      })();
+      (function () {
+        var track = document.getElementById('main');
+        if (!track) return;
+        var panels = function () { return Array.prototype.filter.call(track.children, function (el) { return el.offsetWidth > 0; }); };
+        var count = document.querySelector("[data-ib-count]"), prog = document.querySelector('[data-prog]');
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+        // Long text panels (.flow) are laid out in columns; the panel grows sideways to fit them.
+        function fit() {
+          document.querySelectorAll('.flow').forEach(function (f) {
+            f.style.width = '';
+            var w = f.scrollWidth;
+            if (w > f.clientWidth + 2) f.style.width = w + 'px';
+          });
+          update();
+        }
+        function current() {
+          var ps = panels(), x = track.scrollLeft + track.clientWidth * 0.35, i = 0;
+          ps.forEach(function (p, k) { if (p.offsetLeft <= x) i = k; });
+          return { ps: ps, i: i };
+        }
+        function update() {
+          var c = current(), max = track.scrollWidth - track.clientWidth;
+          if (count) count.textContent = pad(c.i + 1) + ' / ' + pad(c.ps.length);
+          if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? track.scrollLeft / max : 1) + ')';
+        }
+        function go(d) {
+          var c = current(), p = c.ps[Math.max(0, Math.min(c.ps.length - 1, c.i + d))];
+          // A panel wider than the screen is read in screen-sized steps.
+          var cur = c.ps[c.i], end = cur.offsetLeft + cur.offsetWidth - track.clientWidth;
+          if (d > 0 && cur.offsetWidth > track.clientWidth * 1.05 && track.scrollLeft < end - 4) return track.scrollBy({ left: Math.min(track.clientWidth * 0.85, end - track.scrollLeft), behavior: 'smooth' });
+          if (d < 0 && track.scrollLeft > cur.offsetLeft + 4) return track.scrollTo({ left: Math.max(cur.offsetLeft, track.scrollLeft - track.clientWidth * 0.85), behavior: 'smooth' });
+          track.scrollTo({ left: p.offsetLeft, behavior: 'smooth' });
+        }
+        document.querySelector('[data-prev]').addEventListener('click', function () { go(-1); });
+        document.querySelector('[data-next]').addEventListener('click', function () { go(1); });
+        track.addEventListener('scroll', update, { passive: true });
+
+        // The mouse wheel moves sideways, unless the pointer is over something that still scrolls down.
+        function canScrollY(el, dy) {
+          while (el && el !== track) {
+            var st = getComputedStyle(el);
+            if (/(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1) {
+              if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return true;
+            }
+            el = el.parentElement;
+          }
+          return false;
+        }
+        track.addEventListener('wheel', function (e) {
+          if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+          if (canScrollY(e.target, e.deltaY)) return;
+          e.preventDefault();
+          track.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? track.clientWidth : 1);
+        }, { passive: false });
+
+        // Keyboard: arrows, Page keys and the space bar move between panels (not while typing).
+        document.addEventListener('keydown', function (e) {
+          var t = e.target, tag = t && t.tagName;
+          if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY)$/.test(tag) || (t && t.isContentEditable)) return;
+          var k = e.key;
+          if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(1); }
+          else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(-1); }
+          else if (k === 'Home') { e.preventDefault(); track.scrollTo({ left: 0, behavior: 'smooth' }); }
+          else if (k === 'End') { e.preventDefault(); track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); }
+        });
+
+        // Links to #anchors on the same page slide the track there.
+        function toHash() {
+          if (!location.hash) return;
+          var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (!el) return;
+          var p = el; while (p.parentElement && p.parentElement !== track) p = p.parentElement;
+          if (p.parentElement === track) track.scrollLeft = p.offsetLeft;
+          if (p !== el) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+        window.addEventListener('hashchange', toHash);
+        window.addEventListener('resize', fit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); toHash(); });
+        fit(); toHash();
       })();
     </script>
   </body>

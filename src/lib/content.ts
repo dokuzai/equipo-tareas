@@ -1,11 +1,11 @@
 export const FEATURES = [
-  { id: 'voz', icon: '🎙️', title: 'Voz a tarea', short: 'El manager graba un audio en Telegram. El sistema lo transcribe y extrae tarea, persona, cliente, inmueble y hora.', mock: '01-chat', mockAlt: 'Chat de Telegram con una nota de voz y la tarjeta de confirmación con los botones Confirmar, Editar y Cancelar (datos de demostración)' },
-  { id: 'asignacion', icon: '👤', title: 'Asignación por nombre', short: '«Carlos, agenda una visita con Roberto…». El nombre se resuelve contra el organigrama real; si hay dudas, el bot pregunta.', mock: '05-organizacion', mockAlt: 'Árbol de la organización con directora, gerentes y agentes (datos de demostración)' },
-  { id: 'recordatorios', icon: '⏰', title: 'Recordatorios a agente y cliente', short: 'Avisos al agente antes de la cita y confirmación al cliente por su canal, sin que el cliente tenga que instalar nada.', mock: '02-mis-tareas', mockAlt: 'Mini App con la lista Mis tareas dividida en vencidas, hoy y próximas (datos de demostración)' },
-  { id: 'seguimiento', icon: '🔁', title: 'Seguimiento post-visita', short: 'Tras la visita, el bot pregunta cómo fue. El agente responde con otro audio y se crean la ficha, la siguiente tarea y el resumen para el manager.', mock: '03-detalle-tarea', mockAlt: 'Detalle de una tarea vinculada a un inmueble y un cliente, con comentarios e historial (datos de demostración)' },
-  { id: 'escalado', icon: '📈', title: 'Escalado por jerarquía', short: 'Si una tarea vence sin cerrarse, el aviso sube al manager y después a dirección, según reglas configurables.', mock: '06-escalacion', mockAlt: 'Mensaje de escalado por tarea vencida con botones para reasignar y recordar (datos de demostración)' },
-  { id: 'panel', icon: '📊', title: 'Panel por nivel', short: 'Cumplimiento, retrasos y carga por nivel, por equipo y por agente, en la Mini App.', mock: '04-panel', mockAlt: 'Panel del equipo con porcentaje de cumplimiento y retrasos por nivel y por agente (datos de demostración)' },
-  { id: 'calendario', icon: '📅', title: 'CRM y calendario', short: 'Cada tarea puede llevar el código del inmueble o del cliente de tu CRM y generar un evento en el calendario del agente.', mock: null, mockAlt: '' },
+  { id: 'voz', icon: '🎙️', title: 'Voz a tarea', short: 'El manager graba un audio en Telegram. El sistema lo transcribe y extrae tarea, persona, cliente, inmueble y hora.' },
+  { id: 'asignacion', icon: '👤', title: 'Asignación por nombre', short: '«Carlos, agenda una visita con Roberto…». El nombre se resuelve contra el organigrama real; si hay dudas, el bot pregunta.' },
+  { id: 'recordatorios', icon: '⏰', title: 'Recordatorios a agente y cliente', short: 'Avisos al agente antes de la cita y confirmación al cliente por su canal, sin que el cliente tenga que instalar nada.' },
+  { id: 'seguimiento', icon: '🔁', title: 'Seguimiento post-visita', short: 'Tras la visita, el bot pregunta cómo fue. El agente responde con otro audio y se crean la ficha, la siguiente tarea y el resumen para el manager.' },
+  { id: 'escalado', icon: '📈', title: 'Escalado por jerarquía', short: 'Si una tarea vence sin cerrarse, el aviso sube al manager y después a dirección, según reglas configurables.' },
+  { id: 'panel', icon: '📊', title: 'Panel por nivel', short: 'Cumplimiento, retrasos y carga por nivel, por equipo y por agente, en la Mini App.' },
+  { id: 'calendario', icon: '📅', title: 'CRM y calendario', short: 'Cada tarea puede llevar el código del inmueble o del cliente de tu CRM y generar un evento en el calendario del agente.' },
 ] as const;
 
 export const TIERS = [

@@ -1,6 +1,6 @@
-# Equipo Tareas — sitio web
+# Taskato — sitio web
 
-Sitio web de marketing (multipágina, en español, para **España y América Latina**) de **Equipo Tareas** (nombre provisional): bot de Telegram + Mini App para redes inmobiliarias con jerarquía. Un producto de DOKUZ AI FZCO. **El producto está en desarrollo**: las capturas y el vídeo son maquetas con datos de demostración.
+Sitio web de marketing (multipágina, en español, para **España y América Latina**) de **Taskato**: bot de Telegram + Mini App para redes inmobiliarias con jerarquía. Un producto de DOKUZ AI FZCO. **El producto está en desarrollo**: las capturas y el vídeo son maquetas con datos de demostración.
 
 Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las páginas son estáticas salvo una función serverless (`/api/lead/`) que envía el formulario con [Resend](https://resend.com). CSS plano, casi sin JS.
 
@@ -18,17 +18,17 @@ python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recu
 
 ## Despliegue (Vercel)
 
-1. En Vercel: **Add New → Project → importar `dokuzai/equipo-tareas`**. Framework: Astro (se detecta solo). Sin más ajustes.
+1. En Vercel: **Add New → Project → importar `dokuzai/taskato-site`**. Framework: Astro (se detecta solo). Sin más ajustes.
 2. **Environment Variables** (Production y Preview):
 
    | Variable | Obligatoria | Valor |
    |---|---|---|
    | `RESEND_API_KEY` | sí (secreta) | API key de Resend con permiso de envío |
-   | `RESEND_FROM` | sí | remitente de un dominio **verificado en Resend**, p. ej. `Equipo Tareas <hola@dokuz.ai>` |
+   | `RESEND_FROM` | sí | remitente de un dominio **verificado en Resend**, p. ej. `Taskato <hola@dokuz.ai>` |
    | `LEAD_NOTIFY_TO` | no | dónde llegan las solicitudes (por defecto `gert@dokuz.ai`) |
    | `RESEND_SEGMENT_ID` | no | segmento de Resend para la lista de espera |
    | `PUBLIC_GA_ID` | no | ID de medición de GA4 (`G-…`). Vacío = sin analítica, sin cookies, sin banner |
-   | `SITE_ORIGIN` | no | con dominio propio, p. ej. `https://equipotareas.com` (por defecto, la URL de producción de Vercel) |
+   | `SITE_ORIGIN` | no | con dominio propio, p. ej. `https://taskato.com` (por defecto, la URL de producción de Vercel) |
 
 3. Cada push a `main` despliega a producción; cada rama, una vista previa. Tras cambiar variables, vuelve a desplegar.
 

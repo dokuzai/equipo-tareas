@@ -4,7 +4,7 @@ import { u } from '../lib/site';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
-<div class="center">
+<div>
   <div class="cur" role="group" aria-label="Moneda">
     <button type="button" data-cur="eur" aria-pressed="true">EUR €</button>
     <button type="button" data-cur="usd" aria-pressed="false">USD $</button>
@@ -22,7 +22,7 @@ const { compact = false } = Astro.props;
     </div>
   ))}
 </div>
-<p class="small muted center" style="margin-top:1.2em">Precios de lanzamiento <strong>orientativos</strong>, sin compromiso y sujetos a cambios. Impuestos según país, a confirmar.</p>
+<p class="small muted" style="margin-top:1.4em">Precios de lanzamiento <strong>orientativos</strong>, sin compromiso y sujetos a cambios. Impuestos según país, a confirmar.</p>
 <script is:inline>
   (function () {
     document.querySelectorAll('.cur button').forEach(function (b) {

@@ -17,7 +17,7 @@ const rows = [
 ---
 <Base>
   <PageHead kicker="Seguridad y privacidad" title="Lo que queremos cumplir, y lo que todavía no podemos prometer" lead="Los datos de clientes inmobiliarios son sensibles. Esta página recoge principios de diseño, no garantías: el producto está en desarrollo y preferimos ser claros antes que vender confianza que aún no hemos demostrado." />
-  <section class="sec">
+  <section class="sec wide">
     <div class="wrap">
       <div class="tbl-wrap">
         <table>
@@ -25,7 +25,11 @@ const rows = [
           <tbody>{rows.map(([t, s, d]) => <tr><td><strong>{t}</strong></td><td><span class={`pill ${s === 'No disponemos' ? 'req' : 'dev'}`}>{s}</span></td><td class="muted">{d}</td></tr>)}</tbody>
         </table>
       </div>
-      <div class="grid g2" style="margin-top:32px">
+    </div>
+  </section>
+  <section class="sec autow">
+    <div class="wrap">
+      <div class="rail">
         <div class="card"><h3>Lo que debes saber de Telegram y WhatsApp</h3><p class="muted">Los mensajes que viajan por Telegram o WhatsApp pasan por los servidores de esas plataformas, que tienen sus propias políticas. Por eso queremos limitar los datos personales que se escriben en los mensajes y abrir los detalles dentro de la Mini App.</p></div>
         <div class="card"><h3>Voz e inteligencia artificial</h3><p class="muted">Para transcribir los audios y extraer las tareas usaremos servicios de terceros. Antes del lanzamiento publicaremos qué proveedores se usan, dónde se tratan los datos y qué condiciones aplican. Elegiremos configuraciones con tratamiento en la UE cuando sea posible, y aún lo estamos evaluando.</p></div>
         <div class="card"><h3>Una empresa fuera de la UE</h3><p class="muted">DOKUZ AI FZCO es una sociedad de los Emiratos Árabes Unidos. Esto tiene implicaciones para las transferencias internacionales de datos que revisaremos con asesoría jurídica antes de ofrecer el servicio a clientes de la UE.</p></div>

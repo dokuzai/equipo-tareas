@@ -2,36 +2,40 @@
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 import Cta from './Cta.astro';
-import Phone from './Phone.astro';
+import Simulator from './Simulator.astro';
 import { u } from '../lib/site';
-interface Props { kicker: string; title: string; lead: string; pains: string[][]; uses: string[]; mock: string; mockAlt: string; plan: string; planNote: string; }
-const { kicker, title, lead, pains, uses, mock, mockAlt, plan, planNote } = Astro.props;
+interface Props { kicker: string; title: string; lead: string; pains: string[][]; uses: string[]; plan: string; planNote: string; }
+const { kicker, title, lead, pains, uses, plan, planNote } = Astro.props;
+// The quoted dictations in "uses" become the simulator's examples for this kind of team.
+const examples = uses.map((x) => x.match(/«([^»]+)»/)?.[1]).filter((x): x is string => Boolean(x && x.length > 25));
 ---
 <Base>
   <PageHead kicker={kicker} title={title} lead={lead} />
-  <section class="sec">
+  <section class="sec autow">
     <div class="wrap">
-      <div class="sec-head"><h2>Qué problema resuelve</h2></div>
-      <div class="grid g3">
+      <div class="num"><span>01 · Qué problema resuelve</span><span>{String(pains.length).padStart(2, '0')}</span></div>
+      <div class="rail">
         {pains.map(([t, d]) => <div class="card"><h3>{t}</h3><p class="muted">{d}</p></div>)}
       </div>
     </div>
   </section>
-  <section class="sec soft">
+  <section class="sec">
     <div class="wrap">
-      <div class="split" style="padding:0">
-        <div>
-          <h2>Cómo lo usaríais</h2>
-          <ul class="checks">{uses.map((x) => <li>{x}</li>)}</ul>
-          <p><a class="more" href={u('/como-funciona/')}>Ver el ciclo completo →</a></p>
-        </div>
-        <div class="media"><Phone name={mock} alt={mockAlt} /></div>
-      </div>
+      <div class="num"><span>02 · Cómo lo usaríais</span><span>→</span></div>
+      <ul class="checks">{uses.map((x) => <li>{x}</li>)}</ul>
+      <p><a class="more" href={u('/como-funciona/')}>Ver el ciclo completo →</a></p>
     </div>
   </section>
-  <section class="sec">
-    <div class="wrap narrow center">
-      <h2>Plan orientativo: {plan}</h2>
+  <section class="sec simp">
+    <div class="wrap">
+      <div class="num"><span>03 · Pruébalo</span><span>Con ejemplos de vuestro día a día</span></div>
+      <Simulator id="sim-solucion" preset={examples[0]} examples={examples.length ? examples : undefined} />
+    </div>
+  </section>
+  <section class="sec slim">
+    <div class="wrap">
+      <div class="num"><span>04 · Plan orientativo</span><span>{plan}</span></div>
+      <h2>{plan}</h2>
       <p class="lead">{planNote}</p>
       <p><a class="btn btn-ghost" href={u('/precios/')}>Ver precios orientativos</a></p>
     </div>

@@ -6,13 +6,16 @@ import { TELEGRAM_BOT_URL } from '../../lib/site';
 ---
 <Base>
   <PageHead kicker="Demo / Contacto" title="Solicita una demo o apúntate a la lista de espera" lead="Cuéntanos cómo trabaja tu equipo y te respondemos personalmente. Para España y toda América Latina." />
-  <section class="sec">
+  <section class="sec" id="formulario-panel">
     <div class="wrap">
-      <div class="grid g-form">
-        <div class="card">
+        <div>
           <h2 style="font-size:1.4rem">Tu solicitud</h2>
           <LeadForm />
         </div>
+      </div>
+  </section>
+  <section class="sec slim">
+    <div class="wrap">
         <div class="stack">
           <div class="card">
             <h2 style="font-size:1.2rem">En Telegram</h2>
@@ -29,7 +32,6 @@ import { TELEGRAM_BOT_URL } from '../../lib/site';
             </ol>
           </div>
         </div>
-      </div>
     </div>
   </section>
 </Base>

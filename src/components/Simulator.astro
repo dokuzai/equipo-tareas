@@ -1,0 +1,328 @@
+---
+/*
+  Simulatore di Taskato, nello stile del sito (non dell'app).
+  Si scrive o si "detta" una frase; il sito la interpreta con regole semplici nel browser
+  (nessun dato lascia la pagina), mostra cosa ha capito, chiede quello che manca,
+  e dopo la conferma fa scorrere la giornata della tarea: avvisi, promemoria, seguimiento o escalado.
+*/
+interface Props { preset?: string; examples?: string[]; id?: string }
+const defaults = [
+  'Carlos, agenda una visita con Roberto Sanz para el piso de Calle Mayor el jueves a las 17:00, y confírmame después cómo fue.',
+  'Ana, llama a la señora Ortega mañana a las 10 para confirmar la oferta del ático de Goya 14.',
+  'Lucía, sube las fotos del local de Hortaleza hoy antes de las 19:00.',
+  'Hay que enviar el contrato a Pedro Martín el viernes.',
+];
+const { preset = defaults[0], examples = defaults, id = 'sim' } = Astro.props;
+const team = [
+  ['Carlos Ruiz', 'Agente'],
+  ['Ana Belmonte', 'Agente'],
+  ['Lucía Gómez', 'Agente'],
+  ['Diego Lara', 'Agente'],
+];
+---
+<div class="sim" data-sim data-preset={preset} id={id}>
+  <div class="sim-col sim-in">
+    <p class="sim-label"><span>A · Lo que dice el manager</span><span>Javier Ortega · Manager</span></p>
+    <div class="sim-rec">
+      <button type="button" class="sim-mic" data-mic aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-mic-l>Dictar</span></button>
+      <div class="sim-wave" aria-hidden="true">{Array.from({ length: 36 }).map(() => <i></i>)}</div>
+      <span class="sim-time" data-time>0:00</span>
+    </div>
+    <label class="sim-text">
+      <span class="visually-hidden">Instrucción para Taskato</span>
+      <textarea data-text rows="4" placeholder="Escribe una instrucción, por ejemplo: «Ana, llama a Roberto mañana a las 10»">{preset}</textarea>
+    </label>
+    <div class="sim-ex" role="group" aria-label="Ejemplos">
+      {examples.map((e, i) => <button type="button" data-ex={e}>Ejemplo {String(i + 1).padStart(2, '0')}</button>)}
+    </div>
+    <button type="button" class="btn btn-primary sim-go" data-go>Crear tarea →</button>
+  </div>
+
+  <div class="sim-col sim-out" aria-live="polite">
+    <p class="sim-label"><span>B · Lo que entiende Taskato</span><span data-state>Esperando</span></p>
+    <dl class="sim-kv" data-kv>
+      <div data-k="task"><dt>Tarea</dt><dd>—</dd></div>
+      <div data-k="who"><dt>Para</dt><dd>—</dd></div>
+      <div data-k="client"><dt>Cliente</dt><dd>—</dd></div>
+      <div data-k="place"><dt>Inmueble</dt><dd>—</dd></div>
+      <div data-k="when"><dt>Cuándo</dt><dd>—</dd></div>
+      <div data-k="follow"><dt>Seguimiento</dt><dd>—</dd></div>
+    </dl>
+    <div class="sim-ask" data-ask hidden>
+      <p><strong>Taskato pregunta:</strong> <span data-ask-q>¿Para quién es esta tarea?</span></p>
+      <div class="sim-ex" data-ask-opts>
+        {team.map(([n, r]) => <button type="button" data-who={n}>{n.split(' ')[0]} <small>{r}</small></button>)}
+      </div>
+    </div>
+    <div class="btn-row sim-confirm" data-confirm hidden>
+      <button type="button" class="btn btn-primary" data-ok>Confirmar</button>
+      <button type="button" class="btn btn-ghost" data-edit>Editar</button>
+      <button type="button" class="btn btn-ghost" data-cancel>Cancelar</button>
+    </div>
+    <p class="small muted sim-note">Nada se envía sin tu confirmación. Simulación en tu navegador: no se guarda ni se envía nada.</p>
+  </div>
+
+  <div class="sim-col sim-day">
+    <p class="sim-label"><span>C · Lo que pasa después</span><span data-count>0 tareas</span></p>
+    <label class="f-check sim-silent"><input type="checkbox" data-silent /> <span>Simular que el agente no responde</span></label>
+    <ol class="sim-log" data-log>
+      <li class="sim-empty">Confirma una tarea y verás su recorrido: aviso, aceptación, recordatorios, seguimiento y, si hace falta, escalado.</li>
+    </ol>
+  </div>
+</div>
+
+<style is:global>
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sim{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(300px,1fr) minmax(280px,.95fr);border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);height:100%;min-height:0}
+  .sim-col{padding:20px clamp(16px,2vw,28px) 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
+  .sim-col:first-child{padding-left:0}
+  .sim-col:last-child{border-right:0;padding-right:0}
+  .sim-label{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;margin:0 0 18px;padding-bottom:.8em;border-bottom:1px solid var(--line)}
+  .sim-label span:last-child{opacity:.7;text-align:right}
+  .sim-rec{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .sim-mic{display:inline-flex;align-items:center;gap:.7em;border:1px solid currentColor;background:none;color:inherit;padding:.8em 1.1em;cursor:pointer;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;flex:none}
+  .sim-mic .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+  .sim-mic[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+  .sim-mic[aria-pressed=true] .dot{animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .sim-wave{flex:1;display:flex;align-items:center;gap:3px;height:34px;min-width:0;overflow:hidden}
+  .sim-wave i{flex:1;min-width:2px;height:3px;background:currentColor;opacity:.55;transition:height .12s}
+  .sim.rec .sim-wave i{opacity:1}
+  .sim-time{font-family:var(--mono);font-size:11px;flex:none}
+  .sim-text textarea{width:100%;font:inherit;font-family:var(--display);font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.35;background:transparent;color:inherit;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:.4em 0 .6em;resize:none;min-height:6.5em}
+  .sim-text textarea:focus{outline:none;border-bottom-width:2px}
+  .sim-ex{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+  .sim-ex button{background:none;border:1px solid var(--line);color:inherit;padding:.55em .8em;cursor:pointer;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+  .sim-ex button:hover,.sim-ex button[aria-pressed=true]{border-color:currentColor;background:var(--fg);color:var(--bg)}
+  .sim-ex small{opacity:.65;font-size:inherit}
+  .sim-go{align-self:flex-start;margin-top:auto}
+  .sim-kv{margin:0;display:grid}
+  .sim-kv>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:.75em 0;border-top:1px solid var(--hair);align-items:baseline}
+  .sim-kv>div:first-child{border-top:0}
+  .sim-kv dt{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em}
+  .sim-kv dd{margin:0;font-family:var(--display);font-weight:700;font-stretch:110%;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.2;min-height:1.2em}
+  .sim-kv dd.miss{font-weight:400;opacity:.6}
+  .sim-kv dd.new{animation:pop .5s cubic-bezier(.2,.7,.2,1)}
+  @keyframes pop{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+  .sim-ask{border:1px dashed currentColor;padding:12px 14px 4px;margin-top:14px}
+  .sim-ask p{margin:0;font-size:.95rem}
+  .sim-ask .sim-ex{margin:10px 0}
+  .sim-confirm{margin-top:16px}
+  .sim-confirm .btn{padding:.9em 1.1em;font-size:11px}
+  .sim-note{margin:auto 0 0;padding-top:14px}
+  .sim-silent{margin:0 0 14px}
+  .sim-log{list-style:none;margin:0;padding:0;overflow-y:auto;min-height:0;flex:1}
+  .sim-log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:.65em 0;border-top:1px solid var(--hair);font-size:.95rem;line-height:1.3;animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+  .sim-log li time{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:.2em}
+  .sim-log li.task{border-top:1px solid currentColor;margin-top:10px;font-family:var(--display);font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:-.01em}
+  .sim-log li.task:first-child{margin-top:0}
+  .sim-log li.alert{background:var(--fg);color:var(--bg);padding-inline:8px}
+  .sim-log li.done{font-weight:700}
+  .sim-empty{display:block!important;color:var(--mute);border-top:0!important}
+  @media (max-width:1100px){.sim{grid-template-columns:1fr 1fr}.sim-day{grid-column:1/-1;border-top:1px solid var(--line);padding-left:0}.sim-out{border-right:0;padding-right:0}}
+  @media (max-width:700px){.sim{grid-template-columns:1fr;height:auto}.sim-col{padding-left:0;padding-right:0;border-right:0}.sim-out{border-top:1px solid var(--line)}.sim-log{max-height:none}}
+  @media (prefers-reduced-motion:reduce){.sim-kv dd.new,.sim-log li{animation:none}}
+</style>
+
+<script>
+  type Parsed = { task: string; who: string; client: string; place: string; when: string; whenDate: Date | null; follow: string };
+  const TEAM = ['Carlos Ruiz', 'Ana Belmonte', 'Lucía Gómez', 'Diego Lara'];
+  const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const dayLabel = (d: Date) => `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+
+  /** Rough Spanish reading of one instruction: who, what, for which client and property, when, and whether to report back. */
+  function parse(text: string): Parsed {
+    const t = text.trim().replace(/\s+/g, ' ');
+    const f = fold(t);
+    const out: Parsed = { task: '', who: '', client: '', place: '', when: '', whenDate: null, follow: '' };
+
+    // Who: a team member named anywhere, the one at the start ("Carlos, …") first.
+    const firstNames = TEAM.map((n) => fold(n.split(' ')[0]));
+    const lead = f.match(/^(?:que\s+)?([a-zñ]+)\s*[,:]/);
+    const idx = lead && firstNames.includes(lead[1]) ? firstNames.indexOf(lead[1]) : firstNames.findIndex((n) => new RegExp(`(^|[^a-z])${n}([^a-z]|$)`).test(f));
+    if (idx >= 0) out.who = TEAM[idx];
+    else if (/\b(recuerdame|apuntame|tengo que|me toca)\b/.test(f)) out.who = 'Tú';
+
+    // Client: "con Roberto Sanz", "a la señora Ortega", "llama a Pedro Martín", "enviar el contrato a Pedro Martín".
+    const NAME = '((?:(?:el|la|al) )?(?:[Ss]eñora|[Ss]eñor|[Ss]ra\\.?|[Ss]r\\.?|[Dd]on|[Dd]oña) [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)';
+    for (const m of t.matchAll(new RegExp(`(?:^|\\s)(?:con|a|al)\\s+${NAME}`, 'g'))) {
+      let name = m[1].replace(/^(el|la|al) /i, '');
+      if (!/^(señora|señor|sra|sr|don|doña)/i.test(name) && !/^[A-ZÁÉÍÓÚÑ]/.test(name)) continue; // lower-case word: not a name
+      if (/^(calle|avenida|plaza|las|los|la|el)$/i.test(name.split(' ')[0])) continue;
+      if (firstNames.includes(fold(name.split(' ')[0]))) continue; // a colleague, not a client
+      out.client = name.replace(/^señora /i, 'Sra. ').replace(/^señor /i, 'Sr. ');
+      break;
+    }
+
+    // Property: "el piso de Calle Mayor", "del ático de Goya 14", "local de Hortaleza".
+    const pm = t.match(/(?<![a-záéíóúñ])(piso|ático|atico|local|casa|chalet|apartamento|estudio|oficina|nave|inmueble)\s+(?:de|en)\s+(?:la\s+|el\s+)?([^,.;]+?)(?=\s+(?:el|este|esta|hoy|mañana|pasado|antes|a|al|con|por|para|y)\s|[,.;]|$)/i);
+    if (pm) out.place = `${cap(pm[1].toLowerCase())} · ${pm[2].trim()}`;
+
+    // When: hoy / mañana / pasado mañana / weekday, plus a time.
+    const now = new Date();
+    let date: Date | null = null;
+    if (/\bpasado manana\b/.test(f)) { date = new Date(now); date.setDate(now.getDate() + 2); }
+    else if (/\bmanana\b/.test(f.replace(/de la manana/g, ''))) { date = new Date(now); date.setDate(now.getDate() + 1); }
+    else if (/\bhoy\b/.test(f)) date = new Date(now);
+    else {
+      const wd = DAYS.findIndex((d) => new RegExp(`\\b${fold(d)}\\b`).test(f));
+      if (wd >= 0) { date = new Date(now); let diff = (wd - now.getDay() + 7) % 7; if (diff === 0) diff = 7; date.setDate(now.getDate() + diff); }
+    }
+    const tm = f.match(/\b(?:a las|antes de las|sobre las|hacia las)\s+(\d{1,2})(?::(\d{2}))?(?:\s*(?:h|horas))?(?:\s+de la\s+(manana|tarde|noche))?/) || f.match(/\b(\d{1,2}):(\d{2})\b/);
+    let hasTime = false;
+    if (tm) {
+      let h = +tm[1]; const m = tm[2] ? +tm[2] : 0; const part = tm[3];
+      if ((part === 'tarde' || part === 'noche') && h < 12) h += 12;
+      else if (!part && h >= 1 && h <= 7) h += 12; // "a las 5" in an office means the afternoon
+      if (h < 24 && m < 60) { date = date ?? new Date(now); date.setHours(h, m, 0, 0); hasTime = true; }
+    } else if (/\bmediodia\b/.test(f)) { date = date ?? new Date(now); date.setHours(12, 0, 0, 0); hasTime = true; }
+    if (date) {
+      if (!hasTime) date.setHours(10, 0, 0, 0);
+      const before = /antes de las/.test(f);
+      out.when = `${dayLabel(date)} · ${before ? 'antes de las ' : ''}${hasTime ? hhmm(date) : 'sin hora'}`;
+      out.whenDate = date;
+    }
+
+    // What: the verb decides the title.
+    const c = out.client;
+    if (/\b(agenda|agendar|programa|organiza|ensena|ensenar|monta)\b.*\bvisita\b|\bvisita\b/.test(f) || /\bensen/.test(f)) out.task = `Visita${c ? ' con ' + c : ''}`;
+    else if (/\bllam/.test(f)) out.task = `Llamar${c ? ' a ' + c : ''}`;
+    else if (/\bfotos?\b/.test(f)) out.task = 'Subir las fotos';
+    else {
+      const VERBS: Record<string, string> = { envia: 'Enviar', enviar: 'Enviar', manda: 'Enviar', mandar: 'Enviar', prepara: 'Preparar', preparar: 'Preparar', revisa: 'Revisar', revisar: 'Revisar', firma: 'Firmar', firmar: 'Firmar' };
+      const em = f.match(/\b(envia|enviar|manda|mandar|prepara|preparar|revisa|revisar|firma|firmar)\s+((?:el |la |los |las )?[a-z]+)/);
+      if (em) out.task = `${VERBS[em[1]]} ${em[2]}`;
+    }
+    if (!out.task) { const clause = t.replace(/^[^,]+,\s*/, '').split(/[,.;]| y /)[0]; out.task = cap(clause.slice(0, 60)); }
+
+    // Follow-up: the manager asked to be told.
+    if (/\b(confirmame|avisame|dime|cuentame|informame|me cuentas|me dices)\b/.test(f)) out.follow = 'Informar a Javier tras la cita';
+    return out;
+  }
+
+  function init(root: HTMLElement) {
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const text = $<HTMLTextAreaElement>('[data-text]');
+    const mic = $('[data-mic]'), micL = $('[data-mic-l]'), time = $('[data-time]');
+    const bars = [...root.querySelectorAll<HTMLElement>('.sim-wave i')];
+    const ask = $('[data-ask]'), askQ = $('[data-ask-q]'), confirmRow = $('[data-confirm]'), state = $('[data-state]');
+    const log = $('[data-log]'), count = $('[data-count]'), silent = $<HTMLInputElement>('[data-silent]');
+    let current: Parsed | null = null; let timers: number[] = []; let tasks = 0; let recTimer = 0;
+    // Timers of a confirmed task keep running when the next instruction is read.
+    const run_later = (ms: number, fn: () => void) => { window.setTimeout(fn, reduce ? 0 : ms); };
+    const later = (ms: number, fn: () => void) => { timers.push(window.setTimeout(fn, reduce ? 0 : ms)); };
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+
+    function setKV(p: Parsed | null) {
+      const labels: Record<string, string> = { task: '—', who: 'Falta: ¿para quién?', client: 'Sin cliente', place: 'Sin inmueble', when: 'Sin fecha', follow: 'No pedido' };
+      (['task', 'who', 'client', 'place', 'when', 'follow'] as const).forEach((k, i) => {
+        const dd = root.querySelector<HTMLElement>(`[data-k=${k}] dd`)!;
+        const v = p ? p[k] : '';
+        dd.classList.remove('new', 'miss');
+        dd.textContent = p ? '…' : '—';
+        if (!p) return;
+        later(140 * i, () => { dd.textContent = (v as string) || labels[k]; dd.classList.add('new'); if (!v) dd.classList.add('miss'); });
+      });
+    }
+
+    function read() {
+      clear();
+      const t = text.value.trim();
+      if (!t) { text.focus(); return; }
+      current = parse(t);
+      state.textContent = 'Leyendo…';
+      setKV(current);
+      ask.hidden = true; confirmRow.hidden = true;
+      later(900, () => {
+        if (!current) return;
+        if (!current.who) { askQ.textContent = '¿Para quién es esta tarea? No he reconocido a nadie del equipo.'; ask.hidden = false; state.textContent = 'Falta un dato'; }
+        else { confirmRow.hidden = false; state.textContent = 'Listo para confirmar'; }
+      });
+    }
+
+    // The newest task goes on top; its events follow it downwards in the order they happen.
+    function entry(when: string, what: string, cls = '', after: HTMLElement | null = null): HTMLElement {
+      log.querySelector('.sim-empty')?.remove();
+      const li = document.createElement('li');
+      if (cls) li.className = cls;
+      const tm = document.createElement('time'); tm.textContent = when;
+      const sp = document.createElement('span'); sp.textContent = what;
+      li.append(tm, sp);
+      if (after?.isConnected) after.after(li); else log.prepend(li);
+      return li;
+    }
+
+    function run(p: Parsed) {
+      const self = p.who === 'Tú';
+      const who = self ? 'ti' : p.who.split(' ')[0];
+      const start = new Date(); const at = p.whenDate ?? new Date(start.getTime() + 2 * 3600e3);
+      const t = (d: Date) => (d.toDateString() === start.toDateString() ? hhmm(d) : `${dayLabel(d).split(' ').slice(0, 2).join(' ')} ${hhmm(d)}`);
+      const plus = (d: Date, min: number) => new Date(d.getTime() + min * 60e3);
+      const remind = plus(at, -120) > start ? plus(at, -120) : plus(start, 5);
+      const noAnswer = silent.checked;
+      const steps: [number, string, string, string?][] = self
+        ? [[0, t(start), `Tarea guardada en tu lista: ${p.task}`], [700, t(plus(start, 1)), 'Aparece en tu calendario.']]
+        : [[0, t(start), `Tarea enviada a ${who}: ${p.task}`], [700, t(plus(start, 3)), `${who} la acepta. Aparece en su calendario.`]];
+      if (p.client) steps.push([700, t(plus(start, 4)), `${p.client} recibe la confirmación de la cita por su canal.`]);
+      steps.push([700, t(remind), self ? 'Recordatorio para ti.' : `Recordatorio a ${who}${p.client ? ' y a ' + p.client : ''}.`]);
+      steps.push([700, t(plus(at, 60)), self ? 'Taskato te pregunta: «¿Cómo fue?»' : `Taskato pregunta a ${who}: «¿Cómo fue?»`]);
+      if (noAnswer && self) steps.push([900, t(plus(at, 180)), 'Sin respuesta. Te lo vuelve a recordar mañana a primera hora.', 'alert']);
+      else if (noAnswer) {
+        steps.push([900, t(plus(at, 180)), `Sin respuesta. Aviso a Javier (manager) para reasignar o recordar.`, 'alert']);
+        steps.push([900, t(plus(at, 300)), `Sigue sin respuesta. Aviso a Marta (dirección).`, 'alert']);
+      } else {
+        steps.push([900, t(plus(at, 72)), `${self ? 'Respondes' : who + ' responde'} con un audio. Se crea la siguiente tarea.`, 'done']);
+        if (p.follow && !self) steps.push([700, t(plus(at, 73)), `Javier recibe el resumen de la visita.`, 'done']);
+      }
+      let acc = 0;
+      let last: HTMLElement | null = null; // this task's newest line: its next event goes right below
+      run_later(0, () => { last = entry(`Nº ${String(++tasks).padStart(2, '0')}`, `${p.task} · ${self ? 'tú' : who}`, 'task'); });
+      steps.forEach(([d, w, msg, cls]) => { acc += d; run_later(acc + 200, () => { last = entry(w, msg, cls, last); }); });
+      run_later(acc + 300, () => { count.textContent = `${tasks} ${tasks === 1 ? 'tarea' : 'tareas'}`; state.textContent = 'Enviada'; });
+    }
+
+    // Fake dictation: the waveform moves and the sentence appears word by word.
+    function dictate() {
+      if (mic.getAttribute('aria-pressed') === 'true') return;
+      const words = (root.dataset.preset || text.value).split(' ');
+      clear(); text.value = ''; mic.setAttribute('aria-pressed', 'true'); micL.textContent = 'Escuchando'; root.classList.add('rec');
+      const t0 = Date.now();
+      recTimer = window.setInterval(() => {
+        bars.forEach((b) => (b.style.height = `${4 + Math.random() * 28}px`));
+        const s = Math.floor((Date.now() - t0) / 1000); time.textContent = `0:${String(s).padStart(2, '0')}`;
+      }, 110);
+      words.forEach((w, i) => later(reduce ? 0 : 160 * i + 300, () => { text.value += (i ? ' ' : '') + w; }));
+      later(160 * words.length + 600, () => {
+        clearInterval(recTimer); bars.forEach((b) => (b.style.height = '3px'));
+        mic.setAttribute('aria-pressed', 'false'); micL.textContent = 'Dictar'; root.classList.remove('rec');
+        read();
+      });
+    }
+
+    mic.addEventListener('click', dictate);
+    $('[data-go]').addEventListener('click', read);
+    text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) read(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-ex]').forEach((b) => b.addEventListener('click', () => {
+      root.dataset.preset = b.dataset.ex; text.value = b.dataset.ex!; read();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-who]').forEach((b) => b.addEventListener('click', () => {
+      if (!current) return; current.who = b.dataset.who!; ask.hidden = true;
+      const dd = root.querySelector<HTMLElement>('[data-k=who] dd')!; dd.textContent = current.who; dd.classList.remove('miss'); dd.classList.add('new');
+      confirmRow.hidden = false; state.textContent = 'Listo para confirmar';
+    }));
+    $('[data-ok]').addEventListener('click', () => {
+      if (!current) return; confirmRow.hidden = true; run(current); current = null;
+      // On a phone the timeline is further down the panel: bring it into view.
+      if (matchMedia('(max-width: 1100px)').matches) $('.sim-day').scrollIntoView({ block: 'start', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    });
+    $('[data-edit]').addEventListener('click', () => { confirmRow.hidden = true; state.textContent = 'Editando'; text.focus(); text.select(); });
+    $('[data-cancel]').addEventListener('click', () => { clear(); current = null; confirmRow.hidden = true; ask.hidden = true; setKV(null); state.textContent = 'Cancelada: no se ha enviado nada'; });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-sim]').forEach(init);
+</script>

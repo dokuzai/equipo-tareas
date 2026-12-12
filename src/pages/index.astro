@@ -1,102 +1,112 @@
 ---
 import Base from '../layouts/Base.astro';
-import Features from '../components/Features.astro';
-import Gallery from '../components/Gallery.astro';
 import Pricing from '../components/Pricing.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
-import { u, img, media, TELEGRAM_BOT_URL } from '../lib/site';
+import Simulator from '../components/Simulator.astro';
+import { FEATURES } from '../lib/content';
+import { u, TELEGRAM_BOT_URL } from '../lib/site';
+// The strip under the name: what Taskato does, in the words a manager would use.
+const strip = ['Voz a tarea', 'Asignación por nombre', 'Recordatorios', 'Seguimiento post-visita', 'Escalado por jerarquía', 'Panel por nivel', 'Telegram', 'WhatsApp', 'iPhone y Android', 'Calendario', 'España y LatAm'];
 ---
 <Base>
-  <section class="hero">
-    <div class="wrap hero-grid">
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="marquee" aria-hidden="true">
+      <div class="mq">
+        {[0, 1].map(() => <span>{strip.map((s) => <i>{s}</i>)}</span>)}
+      </div>
+    </div>
+    <div class="wrap cover-mid">
+      <h1 id="cover-title"><span class="ln">Un audio</span><span class="ln"><span class="sl">/</span> Todo el</span><span class="ln">seguimiento</span></h1>
+    </div>
+    <div class="wrap cover-foot">
       <div>
-        <span class="badge">⚠️ Producto en desarrollo · lista de espera</span>
-        <h1>Un audio. <em>Todo el seguimiento.</em></h1>
-        <p class="lead">El manager graba una nota de voz en Telegram. Equipo Tareas crea la tarea, avisa al agente y al cliente, hace el seguimiento tras la visita y escala si algo se retrasa. Pensado para redes inmobiliarias con varios niveles.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href={u('/demo/#formulario')}>Solicitar demo / lista de espera</a>
-          <a class="btn btn-ghost-light" href={u('/como-funciona/')}>Ver cómo funciona</a>
+        <span class="badge">Producto en desarrollo · lista de espera</span>
+        <p class="lead">El manager graba una nota de voz. Taskato crea la tarea, avisa al agente y al cliente, pregunta cómo fue la visita y escala si algo se retrasa. Para redes inmobiliarias con varios niveles.</p>
+      </div>
+      <div>
+        <div class="btn-row" style="margin-top:0">
+          <a class="btn btn-primary" href="#prueba">Pruébalo aquí →</a>
+          <a class="btn btn-ghost" href={u('/demo/#formulario')}>Pedir demo</a>
         </div>
-        {/* TODO: when the bot exists, set TELEGRAM_BOT_URL in src/lib/site.ts and this button becomes live. */}
-        <p class="small" style="color:#93a3b6;margin-top:1.2em">
-          {TELEGRAM_BOT_URL
-            ? <a href={TELEGRAM_BOT_URL} style="color:#6ab3f3">Abrir el bot en Telegram</a>
-            : <span>Bot de Telegram: próximamente (enlace pendiente).</span>}
+        {/* TODO: when the bot exists, set TELEGRAM_BOT_URL in src/lib/site.ts and this line becomes a link. */}
+        <p class="small muted" style="margin:1.2em 0 0">
+          {TELEGRAM_BOT_URL ? <a href={TELEGRAM_BOT_URL}>Abrir el bot en Telegram</a> : <span>Bot de Telegram: próximamente.</span>}
         </p>
-      </div>
-      <div class="video-card">
-        <video autoplay muted loop playsinline controls preload="metadata" poster={img('poster.jpg')} aria-label="Vídeo de demostración: el ciclo completo de una cita, del audio del gerente al seguimiento">
-          <source src={`${media('equipo-tareas-demo.mp4')}`} type="video/mp4" />
-          Tu navegador no reproduce vídeo. <a href={`${media('equipo-tareas-demo.mp4')}`}>Descarga el vídeo (MP4)</a>.
-        </video>
-        <div class="video-cap">81 s, sin sonido · datos de demostración inventados</div>
+        <p class="swipe" style="margin:1.6em 0 0">Desliza <i aria-hidden="true">→</i></p>
       </div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec slim">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">El problema</p>
-        <h2>Las tareas se pierden entre audios, llamadas y hojas de cálculo</h2>
-        <p class="lead">En una red inmobiliaria los encargos viajan por chat y de palabra: «llama a Roberto», «sube las fotos», «confírmame cómo fue la visita». Quien delega no siempre sabe si se hizo hasta que es tarde. Equipo Tareas convierte esas frases en tareas con responsable, fecha y seguimiento, sin que nadie tenga que rellenar formularios.</p>
-      </div>
+      <div class="num"><span>01 · El problema</span><span>→</span></div>
+      <h2>Las tareas se pierden entre audios, llamadas y hojas de cálculo</h2>
+      <p class="lead">En una red inmobiliaria los encargos viajan por chat y de palabra: «llama a Roberto», «sube las fotos», «confírmame cómo fue la visita».</p>
+      <p class="lead muted">Quien delega no sabe si se hizo hasta que es tarde. Taskato convierte esas frases en tareas con responsable, fecha y seguimiento.</p>
     </div>
   </section>
 
-  <section class="sec soft">
+  <section class="sec simp" id="prueba">
     <div class="wrap">
-      <div class="sec-head center"><p class="kicker">Cómo funciona</p><h2>Del audio a la cita cerrada en cuatro pasos</h2></div>
-      <ol class="steps steps-h" style="grid-template-columns:repeat(2,1fr)">
-        <li><h3>El manager habla</h3><p>Graba un audio en Telegram: «Carlos, agenda una visita con Roberto Sanz para el piso de Calle Mayor el jueves a las 17:00, y confírmame después cómo fue».</p></li>
-        <li><h3>El bot entiende y pide confirmación</h3><p>Transcribe, extrae tarea, agente, cliente, inmueble y hora, y muestra una tarjeta para confirmar, editar o cancelar. Nada se envía sin el visto bueno.</p></li>
-        <li><h3>Todos reciben lo que necesitan</h3><p>El agente recibe la tarea en Telegram, en la Mini App y en su calendario. El cliente recibe la confirmación y los recordatorios por su canal.</p></li>
-        <li><h3>Seguimiento y escalado</h3><p>Tras la visita el bot pregunta cómo fue. Si nadie responde, el aviso sube al manager y a dirección con reglas configurables.</p></li>
+      <div class="num"><span>02 · Pruébalo</span><span>Dicta o escribe una instrucción</span></div>
+      <Simulator />
+    </div>
+  </section>
+
+  <section class="sec autow">
+    <div class="wrap">
+      <div class="num"><span>03 · Cómo funciona</span><span>4 pasos</span></div>
+      <h2>Del audio a la cita cerrada</h2>
+      <ol class="steps rail">
+        <li><h3>El manager habla</h3><p>Graba un audio: «Carlos, agenda una visita con Roberto Sanz para el piso de Calle Mayor el jueves a las 17:00, y confírmame después cómo fue».</p></li>
+        <li><h3>Taskato entiende y pide confirmación</h3><p>Extrae tarea, agente, cliente, inmueble y hora, y muestra lo entendido para confirmar, editar o cancelar.</p></li>
+        <li><h3>Cada uno recibe lo suyo</h3><p>El agente recibe la tarea y la ve en su calendario. El cliente recibe la confirmación y los recordatorios por su canal.</p></li>
+        <li><h3>Seguimiento y escalado</h3><p>Tras la visita Taskato pregunta cómo fue. Si nadie responde, el aviso sube al manager y a dirección.</p></li>
       </ol>
-      <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href={u('/como-funciona/')}>Ver el ciclo completo con vídeo →</a></p>
+      <p><a class="more" href={u('/como-funciona/')}>El ciclo completo →</a></p>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec autow">
     <div class="wrap">
-      <div class="sec-head"><p class="kicker">Funciones</p><h2>Lo que hará Equipo Tareas</h2><p class="lead">Estas son las funciones que estamos diseñando. Algunas llegarán en fases posteriores; las marcamos con claridad en cada página.</p></div>
-      <Features />
-      <p style="margin-top:24px"><a class="more" href={u('/producto/')}>Todas las funciones en detalle →</a></p>
-    </div>
-  </section>
-
-  <section class="sec dark">
-    <div class="wrap">
-      <div class="sec-head center"><p class="kicker">Maquetas</p><h2>Así se vería en Telegram</h2><p class="lead">Seis pantallas de la maqueta, en claro y oscuro. Datos de demostración.</p></div>
-      <Gallery />
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><p class="kicker">Para quién</p><h2>Redes, franquicias y agencias</h2></div>
-      <div class="grid g3">
-        <a class="card" href={u('/soluciones/redes-y-franquicias/')}><div class="ico" aria-hidden="true">🏢</div><h3>Redes y franquicias</h3><p class="muted">Directores, managers y agentes en varios niveles, con informes y escalado por nivel.</p><span class="more">Ver solución →</span></a>
-        <a class="card" href={u('/soluciones/agencias/')}><div class="ico" aria-hidden="true">🏠</div><h3>Agencias</h3><p class="muted">Reparte tareas por audio y asegura que cada visita tiene confirmación y seguimiento.</p><span class="more">Ver solución →</span></a>
-        <a class="card" href={u('/soluciones/agentes-independientes/')}><div class="ico" aria-hidden="true">🧑‍💼</div><h3>Agentes independientes</h3><p class="muted">Dicta una nota y obtén tarea, recordatorio y seguimiento, sin formularios.</p><span class="more">Ver solución →</span></a>
+      <div class="num"><span>04 · Funciones</span><span>{String(FEATURES.length).padStart(2, '0')}</span></div>
+      <h2>Lo que hace Taskato</h2>
+      <div class="rail">
+        {FEATURES.map((f, i) => (
+          <a class="card" href={u(`/producto/#${f.id}`)}><p class="mono small" style="margin:0 0 1.2em">{String(i + 1).padStart(2, '0')}</p><h3>{f.title}</h3><p class="muted">{f.short}</p></a>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="sec soft">
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-head center"><p class="kicker">Precios</p><h2>Precios de lanzamiento orientativos</h2></div>
-      <Pricing compact />
-      <p class="center" style="margin-top:16px"><a class="more" href={u('/precios/')}>Ver detalle, complementos y comparativa →</a></p>
+      <div class="num"><span>05 · Para quién</span><span>3 soluciones</span></div>
+      <h2>Redes, agencias, agentes</h2>
+      <div class="rows">
+        <a href={u('/soluciones/redes-y-franquicias/')}><h3>Redes y franquicias</h3><p>Directores, managers y agentes en varios niveles, con informes y escalado por nivel.</p></a>
+        <a href={u('/soluciones/agencias/')}><h3>Agencias</h3><p>Reparte tareas por audio y asegura que cada visita tiene confirmación y seguimiento.</p></a>
+        <a href={u('/soluciones/agentes-independientes/')}><h3>Agentes independientes</h3><p>Dicta una nota y obtén tarea, recordatorio y seguimiento, sin formularios.</p></a>
+      </div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap narrow">
-      <div class="sec-head"><p class="kicker">FAQ</p><h2>Preguntas frecuentes</h2></div>
-      <Faq limit={5} />
-      <p><a class="more" href={u('/faq/')}>Ver todas las preguntas →</a></p>
+  <section class="sec wide">
+    <div class="wrap">
+      <div class="num"><span>06 · Precios</span><span>Orientativos</span></div>
+      <h2>Precios de lanzamiento</h2>
+      <Pricing compact />
+      <p><a class="more" href={u('/precios/')}>Detalle, complementos y comparativa →</a></p>
+    </div>
+  </section>
+
+  <section class="sec flowp">
+    <div class="flow">
+      <div class="num"><span>07 · Preguntas</span><span>FAQ</span></div>
+      <h2 style="border:0;padding:0;margin-top:0;font-size:clamp(1.6rem,3vw,2.6rem)">Preguntas frecuentes</h2>
+      <Faq limit={6} />
+      <p><a class="more" href={u('/faq/')}>Todas las preguntas →</a></p>
     </div>
   </section>
 
