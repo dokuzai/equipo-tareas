@@ -22,7 +22,7 @@ const label: Record<string, string> = { dev: 'dev', soon: 'soon', req: 'req' };
 ---
 <Base>
   <PageHead kicker="Integraciones" title="Se coloca al lado de lo que ya usas" lead="Taskato no sustituye a tu CRM. Aquí está el estado real de cada integración: lo que está en desarrollo, lo que llegará después y lo que haríamos bajo solicitud." />
-  <section class="sec">
+  <section class="sec wide">
     <div class="wrap">
       <p class="notice"><strong>Transparencia:</strong> hoy no hay ninguna integración en producción, porque el producto está en desarrollo. Los nombres de CRM y de servicios son de sus respectivos propietarios, se citan solo para indicar compatibilidad prevista y no implican acuerdo ni relación comercial con ellos.</p>
       <div class="tbl-wrap" style="margin-top:24px">
@@ -35,7 +35,11 @@ const label: Record<string, string> = { dev: 'dev', soon: 'soon', req: 'req' };
           </tbody>
         </table>
       </div>
-      <div class="grid g2" style="margin-top:32px">
+    </div>
+  </section>
+  <section class="sec autow">
+    <div class="wrap">
+      <div class="rail">
         <div class="card"><h3>¿Cómo se conectan las tareas con tu CRM?</h3><p class="muted">Cada tarea puede llevar la referencia del inmueble o del cliente (por ejemplo, un código del CRM). Al principio, esa referencia sale de una importación CSV; con un conector, se leería directamente del CRM.</p></div>
         <div class="card"><h3>¿Tu CRM no está en la lista?</h3><p class="muted">Escríbenos qué CRM usáis y qué datos necesitáis ver en cada tarea. <a href={mailto('Integración con mi CRM — Taskato', 'Hola,\n\nUsamos este CRM:\nQué querríamos conectar:\n\nGracias.')}>Pregúntanos por tu CRM</a>.</p></div>
       </div>

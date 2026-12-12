@@ -47,7 +47,7 @@ export type PageInfo = { path: string; title: string; desc: string; nav?: boolea
 export const PAGES: PageInfo[] = [
   { path: '/', title: 'Taskato · Un audio. Todo el seguimiento.', desc: 'Bot de Telegram y Mini App para redes inmobiliarias: el manager manda un audio y el sistema crea la tarea, avisa al agente y al cliente, hace el seguimiento y escala si algo se retrasa.' },
   { path: '/producto/', title: 'Producto y funciones', desc: 'Todas las funciones de Taskato: voz a tarea, asignación por nombre, recordatorios, seguimiento tras la visita, escalado por jerarquía y panel por nivel.' },
-  { path: '/como-funciona/', title: 'Cómo funciona', desc: 'El ciclo completo de una cita, paso a paso: del audio del gerente al seguimiento, los recordatorios y el escalado. Con vídeo y capturas de demostración.' },
+  { path: '/como-funciona/', title: 'Cómo funciona', desc: 'El ciclo completo de una cita, paso a paso: del audio del gerente al seguimiento, los recordatorios y el escalado. Con un simulador para probarlo.' },
   { path: '/soluciones/', title: 'Soluciones', desc: 'Taskato para redes y franquicias, agencias inmobiliarias y agentes independientes.' },
   { path: '/soluciones/redes-y-franquicias/', title: 'Redes y franquicias inmobiliarias', desc: 'Delegación y seguimiento por voz en redes con varios niveles: directores, managers y agentes, con informes por nivel y escalado.' },
   { path: '/soluciones/agencias/', title: 'Agencias inmobiliarias', desc: 'Para agencias con equipo: reparte tareas por audio, confirma citas con clientes y no pierdas ningún seguimiento.' },

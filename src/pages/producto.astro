@@ -1,18 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import Phone from '../components/Phone.astro';
+import Simulator from '../components/Simulator.astro';
 import Cta from '../components/Cta.astro';
 import { u } from '../lib/site';
 ---
 <Base>
-  <PageHead kicker="Producto" title="Cada función, pensada para delegar y no perder el hilo" lead="Taskato es un bot de Telegram con una Mini App para equipos inmobiliarios con jerarquía. Estas son las funciones que estamos diseñando, con maquetas de demostración." />
+  <PageHead kicker="Producto" title="Cada función, pensada para delegar y no perder el hilo" lead="Taskato es un bot de Telegram con una Mini App para equipos inmobiliarios con jerarquía. Estas son las funciones que estamos diseñando. Al final puedes probarlas en un simulador." />
 
-  <section class="sec">
+  <section class="sec slim">
     <div class="wrap">
-      <p class="notice"><strong>Estado:</strong> el producto está en desarrollo. Las pantallas son maquetas con datos inventados. Las funciones marcadas «fase posterior» no estarán en la primera versión.</p>
+      <p class="notice"><strong>Estado:</strong> el producto está en desarrollo. Al final de esta página hay un simulador con datos inventados. Las funciones marcadas «fase posterior» no estarán en la primera versión.</p>
+    </div>
+  </section>
 
-      <div class="split" id="voz">
+  <section class="sec" id="voz">
+    <div class="wrap split">
         <div>
           <p class="kicker">Voz a tarea</p>
           <h2>Habla como siempre. El bot hace el resto.</h2>
@@ -24,10 +27,12 @@ import { u } from '../lib/site';
             <li>Vocabulario del sector y nombres del equipo como pistas para mejorar la transcripción.</li>
           </ul>
         </div>
-        <div class="media"><Phone name="01-chat" width={215} alt="Chat de Telegram con nota de voz y tarjeta de confirmación (datos de demostración)" /><Phone name="01-chat" dark width={215} alt="Misma pantalla en tema oscuro" /></div>
-      </div>
+        <div class="bignum"  aria-hidden="true">01</div>
+    </div>
+  </section>
 
-      <div class="split rev" id="asignacion">
+  <section class="sec" id="asignacion">
+    <div class="wrap split">
         <div>
           <p class="kicker">Asignación por nombre</p>
           <h2>«Carlos, agenda una visita…»</h2>
@@ -38,10 +43,12 @@ import { u } from '../lib/site';
             <li>Alta con un enlace de invitación que vincula el Telegram de cada persona con su puesto.</li>
           </ul>
         </div>
-        <div class="media"><Phone name="05-organizacion" alt="Árbol de la organización con directora, gerentes y agentes (datos de demostración)" /></div>
-      </div>
+        <div class="bignum"  aria-hidden="true">02</div>
+    </div>
+  </section>
 
-      <div class="split" id="recordatorios">
+  <section class="sec" id="recordatorios">
+    <div class="wrap split">
         <div>
           <p class="kicker">Recordatorios</p>
           <h2>Agente y cliente, avisados a tiempo</h2>
@@ -52,10 +59,12 @@ import { u } from '../lib/site';
             <li>Canal hacia el cliente: <span class="pill soon">fase posterior</span> WhatsApp o SMS.</li>
           </ul>
         </div>
-        <div class="media"><Phone name="02-mis-tareas" alt="Mini App Mis tareas con vencidas, hoy y próximas (datos de demostración)" /></div>
-      </div>
+        <div class="bignum"  aria-hidden="true">03</div>
+    </div>
+  </section>
 
-      <div class="split rev" id="seguimiento">
+  <section class="sec" id="seguimiento">
+    <div class="wrap split">
         <div>
           <p class="kicker">Seguimiento post-visita</p>
           <h2>Después de la visita, el cierre del círculo</h2>
@@ -65,10 +74,12 @@ import { u } from '../lib/site';
             <li>Resultado, siguiente paso y resumen sin pasar por formularios.</li>
           </ul>
         </div>
-        <div class="media"><Phone name="03-detalle-tarea" alt="Detalle de tarea con inmueble, cliente, comentarios e historial (datos de demostración)" /></div>
-      </div>
+        <div class="bignum"  aria-hidden="true">04</div>
+    </div>
+  </section>
 
-      <div class="split" id="escalado">
+  <section class="sec" id="escalado">
+    <div class="wrap split">
         <div>
           <p class="kicker">Escalado por jerarquía</p>
           <h2>Si algo se atasca, sube solo</h2>
@@ -79,10 +90,12 @@ import { u } from '../lib/site';
             <li>Reglas propias por nivel: <span class="pill soon">fase posterior</span> editor de reglas avanzado.</li>
           </ul>
         </div>
-        <div class="media"><Phone name="06-escalacion" alt="Aviso de escalado por tarea vencida (datos de demostración)" /></div>
-      </div>
+        <div class="bignum"  aria-hidden="true">05</div>
+    </div>
+  </section>
 
-      <div class="split rev" id="panel">
+  <section class="sec" id="panel">
+    <div class="wrap split">
         <div>
           <p class="kicker">Panel por nivel</p>
           <h2>Cumplimiento y retrasos, a la vista</h2>
@@ -93,10 +106,12 @@ import { u } from '../lib/site';
             <li>Informes por nivel y ranking de retrasos para redes grandes.</li>
           </ul>
         </div>
-        <div class="media"><Phone name="04-panel" alt="Panel del equipo con cumplimiento por nivel y agente (datos de demostración)" /></div>
-      </div>
+        <div class="bignum"  aria-hidden="true">06</div>
+    </div>
+  </section>
 
-      <div class="split" id="calendario">
+  <section class="sec" id="calendario">
+    <div class="wrap split">
         <div>
           <p class="kicker">CRM y calendario</p>
           <h2>Se coloca al lado de lo que ya usas</h2>
@@ -107,8 +122,14 @@ import { u } from '../lib/site';
           </ul>
           <p><a class="more" href={u('/integraciones/')}>Estado de cada integración →</a></p>
         </div>
-        <div class="media"><Phone name="02-mis-tareas" dark alt="Mis tareas con códigos de inmueble en tema oscuro" /></div>
-      </div>
+        <div class="bignum"  aria-hidden="true">07</div>
+    </div>
+  </section>
+
+  <section class="sec simp">
+    <div class="wrap">
+      <div class="num"><span>Pruébalo</span><span>Voz a tarea, asignación, recordatorios, seguimiento y escalado</span></div>
+      <Simulator id="sim-producto" />
     </div>
   </section>
   <Cta />
